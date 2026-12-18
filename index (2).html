@@ -1,0 +1,963 @@
+<!DOCTYPE html><html lang="tr"><head><meta name="robots" content="noindex,nofollow"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="gicir-dosya" content="Gıcır GAS paketi v113 (bulut sözleşmesi B7; tüm hesaplar kod v113; eş robot v535)"><meta name="gicir-bulut-sozlesmesi" content="B7"><meta name="gicir-uyumlu-robot" content="gicir_robot_v511.html"><title>Gıcır GAS parçaları</title>
+<style>
+:root{--bg:#000;--tx:#e6ecec;--mu:#8a9696;--ln:#2a3636;--cd:#0c1111;--ac:#00c3c3;--wr:#e0905f}
+body{background:var(--bg);color:var(--tx);font-family:sans-serif;padding:12px;line-height:1.5;margin:0;font-size:14px}
+h2{font-size:18px;margin:12px 0 6px;color:var(--tx)}h3{font-size:15px;margin:12px 0 6px;color:var(--tx)}
+code{color:var(--ac)}.s{font-size:12.5px;color:var(--mu);margin:4px 0 8px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:10px 0}
+button{display:block;width:100%;padding:12px;margin:8px 0 4px;font-size:15px;font-weight:700;border-radius:10px;border:1.5px solid var(--ac);background:#111616;color:var(--ac)}
+button.b2{font-size:13px;padding:9px;border-width:1px}button.b2 small{display:block;font-weight:400;font-size:11.5px;opacity:.9;margin-top:3px}.stamp{color:var(--ac)}button.alt{background:var(--ac);color:#000}button.g{border-color:var(--ln);color:var(--mu);font-size:13px;padding:9px}
+.row{display:flex;gap:8px}.row button{flex:1}
+input,select{width:100%;box-sizing:border-box;padding:10px;font-size:16px;background:#0a0f0f;color:var(--tx);border:1px solid var(--ln);border-radius:8px}
+label{display:block;font-size:12.5px;color:var(--mu);margin:8px 0 3px}
+textarea{width:100%;height:60px;background:#0a0f0f;color:var(--mu);border:1px solid var(--ln);border-radius:8px;font-size:10px;box-sizing:border-box}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.tab{display:inline-block;width:auto;margin:0;padding:8px 14px;font-size:14px;border:1px solid var(--ln);color:var(--mu);background:#111616;border-radius:10px}
+.tab.on{border-color:var(--ac);color:var(--ac)}
+.mail{font-size:16px;font-weight:700;word-break:break-all}
+.gitb{display:inline-block;margin-left:8px;padding:6px 14px;border:1px solid var(--ac);border-radius:10px;color:var(--ac);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--ln);color:var(--mu);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.dot.cur{border-color:var(--ac);color:var(--ac)}.dot.ok{background:#0b3a3a;color:var(--ac)}
+.warn{color:var(--wr);font-size:13px;border:1px solid #4a3a30;border-radius:10px;padding:8px;margin:8px 0}
+.ok{color:var(--ac);font-weight:700}.big{font-size:20px;font-weight:800}
+.pb{border-top:1px solid #1d2b2b;padding:8px 0}.ph{font-size:14px}
+pre{white-space:pre-wrap;font-size:11px;color:var(--mu);max-height:380px;overflow:auto}
+summary{color:var(--tx);font-weight:700;font-size:14px;padding:8px 0}
+ol,ul{padding-left:20px;font-size:14px}li{margin-bottom:6px}
+
+h1.top{font-size:20px;margin:4px 0 2px;color:var(--tx)}
+.lg{font-weight:700;white-space:nowrap}.lg.r{color:#e39a98}.lg.g{color:var(--ac)}
+.ar{background:var(--cd);border:1px solid var(--ln);border-radius:14px;margin:8px 0;overflow:hidden}
+.ar.open{border-color:#2f8a8a}
+.arh{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ad{flex:none;width:12px;height:12px;border-radius:50%}.ad.red{background:#c9605f}.ad.grn{background:var(--ac)}
+.at{flex:1;min-width:0}.am{font-size:15px;font-weight:700;word-break:break-all;line-height:1.3}
+.al{font-weight:400;color:var(--mu);font-size:13px;white-space:nowrap}
+.as{font-size:12px;margin-top:2px}.as.r{color:#e39a98}.as.g{color:var(--ac)}
+.arh .gitb{margin:0;flex:none;padding:6px 12px}.chev{flex:none;color:var(--mu);font-size:13px;width:14px;text-align:center}
+.arb{padding:0 12px 12px}.arb:empty{display:none}
+.arb .card{background:#080c0c;margin:10px 0}
+.dot{cursor:pointer}
+.dot.ok{background:#0b3a3a;color:var(--ac);border-color:var(--ac)}
+.dot.bad{background:#3a1a1a;color:#e39a98;border-color:#b5524f}
+.dot.cur{box-shadow:0 0 0 2px #000,0 0 0 4px #e6ecec}
+.chip{font-size:12.5px;font-weight:700;margin:2px 0 6px}.chip.r{color:#e39a98}.chip.g{color:var(--ac)}
+button.red,button.b2.red{border-color:#b5524f;color:#e39a98;background:#1a0f0f}
+button.grn,button.b2.grn{border-color:var(--ac);color:var(--ac);background:#0b3a3a}
+.pb{padding-left:10px;border-left:3px solid var(--ln)}.pb.badb{border-left-color:#b5524f}.pb.okb{border-left-color:var(--ac)}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:8px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.pill.r{background:#3a1a1a;color:#e39a98;border:1px solid #b5524f}.pill.g{background:#0b3a3a;color:var(--ac);border:1px solid var(--ac)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b3a3a;color:var(--ac);border:1px solid var(--ac);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90%;text-align:center}
+details.card>summary{cursor:pointer}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.pb .ph{grid-column:1;grid-row:1}.pb .s{grid-column:1;grid-row:2;margin:2px 0 0}
+.pb .b2{grid-column:2;grid-row:1/3;width:auto;min-width:96px;margin:0;padding:10px 8px;font-size:13px;line-height:1.3}
+.pb details.mt{grid-column:1/-1;grid-row:3}
+details.mt>summary{font-size:12px;font-weight:400;color:var(--mu);padding:6px 0 2px}
+#listCard{padding:6px 12px 2px}#listCard>summary{padding:8px 0}
+#listCard .pb:first-of-type{border-top:0}
+.pb .pt{font-size:15px}.pb .pd{font-size:12.5px;color:var(--mu);line-height:1.4;margin-top:2px}
+/* v72: gerçek yeşil = kopyalandı, kırmızı = kopyalanmadı/güncellendi; SVG tik; kopya saati */
+:root{--gn:#3ddc84;--gnb:#0c3a22}
+.tk{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.25em;flex:none}
+.lg.g,.chip.g,.as.g,.ok{color:var(--gn)}.ad.grn{background:var(--gn)}
+.dot.ok{background:var(--gnb);color:var(--gn);border-color:var(--gn)}
+.pill.g{background:var(--gnb);color:var(--gn);border:1px solid var(--gn)}
+.pb.okb{border-left-color:var(--gn)}
+button.grn,button.b2.grn{border-color:var(--gn);color:var(--gn);background:var(--gnb)}
+#toast{background:var(--gnb);color:var(--gn);border-color:var(--gn)}
+.pb .b2{grid-row:1;align-self:end}
+.pb .ks{grid-column:2;grid-row:2;align-self:start;font-size:11.5px;line-height:1.3;text-align:center;color:var(--gn);margin-top:4px}
+/* v73: Git simgesi, yeşil Yapıştırdım düğmesi, metni göster düğmesi, indir simgesi */
+button.alt{background:var(--gn);color:#04210f;border-color:var(--gn)}
+.gitb{display:inline-flex;align-items:center;gap:6px;background:#0b2222}.gitb .ic{width:16px;height:16px;flex:none}
+.row button.g{display:flex;align-items:center;justify-content:center;gap:6px}.row button.g .ic{width:16px;height:16px;flex:none}
+details.mt>summary{list-style:none;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ac);padding:9px 12px;margin-top:8px;border:1px solid #1f6f6f;border-radius:10px;background:#0b1616;cursor:pointer;-webkit-tap-highlight-color:transparent}
+details.mt>summary::-webkit-details-marker{display:none}details.mt>summary::marker{content:''}
+details.mt>summary .ic{width:18px;height:18px;flex:none}details.mt>summary .cv{margin-left:auto;transition:transform .2s}
+details.mt[open]>summary{border-color:var(--ac);background:#0d2020}details.mt[open]>summary .cv{transform:rotate(180deg)}
+.row button.g{white-space:nowrap;padding:9px 4px;font-size:12.5px;gap:5px}
+/* v74: her parça ayrı kutu */
+#listCard .pb.pb{border:1px solid #3d4f4f;border-left-width:5px;border-radius:12px;background:#0f1717;padding:12px;margin:16px 0}
+#listCard .pb.pb.okb{border-color:#2d6a49;border-left-color:var(--gn)}
+#listCard .pb.pb.badb{border-color:#7a4240;border-left-color:#d0605d}
+#listCard .pb .pt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}#listCard .pb .pt b{white-space:nowrap}#listCard .pb .pill{margin-right:0}
+details.mt .t2{display:none}details.mt[open] .t1{display:none}details.mt[open] .t2{display:inline}
+
+/* v86 (10.12.2026): AÇILIR KARTLARDA ÜST ÇİZGİNİN ORTASINDA YUVARLAK AŞAĞI OK (Gıcır Robot'taki v416 oku ile aynı görünüm). Açılınca ok yukarı döner.
+   Hesap kartında okun rengi durumu gösterir: kırmızı = güncellenmeli, yeşil = güncel. Ok akış dışıdır (position:absolute); kartlar yalnız üstte boşluk kazanır ki ok bir önceki yazıya değmesin. */
+.ar{overflow:visible;position:relative;margin:24px 0 8px}
+.gk{position:absolute;left:0;right:0;margin:0 auto;top:-13.5px;width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:1.5px solid var(--ac);color:var(--ac);display:flex;align-items:center;justify-content:center;transition:transform .25s;z-index:2;padding:0;line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ar.open .gk{transform:rotate(180deg)}
+.ar[data-st=r] .gk{border-color:#c9605f;color:#e39a98}
+.ar[data-st=g] .gk{border-color:var(--gn);color:var(--gn)}
+details.card{position:relative;overflow:visible;margin-top:24px}
+.arb details.card{margin-top:24px}
+details.card>summary{list-style:none}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"";position:absolute;left:0;right:0;margin:0 auto;top:-13.5px;width:26px;height:26px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--ac);background:var(--bg) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300c3c3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6.5 9.5l5.5 5.5 5.5-5.5'/></svg>") center/16px 16px no-repeat;transition:transform .25s}
+details.card[open]>summary::after{transform:rotate(180deg)}
+
+/* 12.12.2026 (sürüm aynı: v87): NUMARA DAİRELERİ. Kesik çizgi = kopyalanacak · düz çizgi = kopyalandı · dönen beyaz kesik halka = şu an sıradaki. Yalnız görünüm. */
+.dots{gap:14px;margin:12px 0 8px;padding:6px}
+.dot{position:relative;box-sizing:border-box;width:42px;height:42px;font-size:16px}
+.dot.bad{border-color:transparent}
+.dot.bad::before{content:"";position:absolute;top:-2px;left:-2px;width:42px;height:42px;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'><circle cx='21' cy='21' r='19.5' fill='none' stroke='%23e8605c' stroke-width='3' stroke-dasharray='6.33 3.88'/></svg>") center/100% 100% no-repeat}
+.dot.cur{box-shadow:none}
+.dot.cur::after{content:"";position:absolute;top:-8px;left:-8px;width:54px;height:54px;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'><circle cx='27' cy='27' r='25.5' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-dasharray='6.21 3.81'/></svg>") center/100% 100% no-repeat;animation:halkaDon 9s linear infinite}
+@keyframes halkaDon{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.dot.cur::after{animation:none}}
+
+/* 17.12.2026 (sürüm aynı: v113): YÜKLE etiketi yalnız yapıştırılacak parçada görünür; "önceden kurulu sayıldı" ayrı, soluk durum. Yalnız sayfa. */
+.yk{display:inline-block;background:#ffb300;color:#000;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.dot.base{background:#0b1c15;color:#9bd8b6;border-color:#4a7a62}
+.pill.b{background:#0f1c17;color:#9bd8b6;border:1px solid #4a7a62}
+.chip.b,.lg.b{color:#9bd8b6}
+.pb.baseb{border-left-color:#4a7a62}
+#listCard .pb.pb.baseb{border-color:#34493f;border-left-color:#4a7a62}
+#depoUyari{margin:8px 0}
+
+/* 17.12.2026: Apps Script'e gönder / dağıt düğmeleri */
+button.gb{border-color:#4f9bf0;color:#8cc4ff;background:#0d1a2a}
+button.gb.done{border-color:var(--gn);color:var(--gn);background:var(--gnb)}
+button.gb.pend{border-color:#e0905f;color:#ffb35c;background:#241a10}
+button:disabled{opacity:.55}
+.chip.o{color:#ffb35c}
+
+/* 18.12.2026 REHBER + SONUÇ PENCERESİ */
+a{color:#8cc4ff}
+#gkKart .gsec{border:1px solid #2b3a3a;border-left:5px solid var(--c);border-radius:12px;background:#080c0c;margin:12px 0;padding:0 10px}
+#gkKart .gsec>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:13px 0;color:var(--c);font-size:15px;font-weight:800;cursor:pointer}
+#gkKart .gsec>summary::-webkit-details-marker{display:none}
+#gkKart .gsec>summary .gsp{margin-left:auto;font-size:12px;color:#9fb0b0;font-weight:700;white-space:nowrap}
+#gkKart .gsec>summary::after{content:"▾";color:var(--c);flex:none;transition:transform .2s}
+#gkKart .gsec[open]>summary::after{transform:rotate(180deg)}
+#gkKart .gst{border:1px solid #2b3a3a;border-radius:12px;padding:10px;margin:10px 0;background:#0c1111}
+#gkKart .gst.ok{border-color:#3ddc84}
+#gkKart .gh{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:#fff}
+#gkKart .gn{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--c);color:var(--c);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+#gkKart .gst.ok .gn{background:#10301d;border-color:#3ddc84;color:#3ddc84}
+#gkKart .gst.nt .gn{border-color:#e8605c;color:#e8605c}
+#gkKart .gst.nt .gn{font-size:15px}
+#gkKart .gd{font-size:13.5px;color:#c9d3d3;margin:8px 0 4px;line-height:1.6}
+#gkKart .gd b,#gkKart .gw b,#gkKart .gx b{color:#fff}
+#gkKart .cp{border:1px dashed #4f9bf0;border-radius:10px;padding:8px;margin:8px 0;background:#0a1220}
+#gkKart .cp span{display:block;font-size:11.5px;color:#8cc4ff}
+#gkKart .cp code{display:block;font-size:13px;word-break:break-all;color:#e6ecec;margin:4px 0 6px;white-space:pre-wrap}
+#gkKart .cp button{margin:0;padding:8px;font-size:13px}
+#gkKart .gw{border:1px solid #6a4a24;background:#241a10;color:#ffb35c;border-radius:10px;padding:8px;margin:8px 0;font-size:13px;line-height:1.5}
+#gkKart .gx{border:1px solid #7a2e2c;background:#241010;color:#ff9a97;border-radius:10px;padding:8px;margin:8px 0;font-size:13px;line-height:1.5}
+#gkKart a.vl{display:block;text-align:center;border:1px solid #4f9bf0;color:#8cc4ff;background:#0d1a2a;border-radius:12px;padding:11px;margin:8px 0;font-weight:700;text-decoration:none}
+#gOv{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:none;align-items:flex-end;justify-content:center}
+#gOv.on{display:flex}
+#gOv .ovb{width:100%;max-width:560px;max-height:88vh;overflow:auto;box-sizing:border-box;background:#0c1111;border:2px solid var(--oc,#ffb35c);border-radius:18px 18px 0 0;padding:18px 16px 22px;color:#e6ecec}
+#gOv .ovi{width:56px;height:56px;border-radius:50%;border:3px solid var(--oc);color:var(--oc);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;margin:0 auto 6px}
+#gOv .ovt{text-align:center;font-size:21px;font-weight:800;color:var(--oc)}
+#gOv .ovs{text-align:center;font-size:12px;color:#9fb0b0;margin-bottom:10px}
+#gOv .ovr{border-radius:10px;padding:9px 10px;margin:6px 0;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word;background:#141b1b;color:#e6ecec}
+#gOv .ovr.g{background:#10301d;color:#7be8a8}
+#gOv .ovr.r{background:#2a1313;color:#ff9a97}
+#gOv .ovr.o{background:#2a1f10;color:#ffb35c}
+#gOv .ovn{border:1px solid #3ddc84;border-radius:10px;padding:9px;margin:8px 0;font-size:14px;color:#c9f5da}
+#gOv .ovh{border:1px solid #4f9bf0;background:#0a1220;border-radius:12px;padding:10px;margin:10px 0;font-size:14px;line-height:1.5}
+#gOv .ovh>b{display:block;color:#8cc4ff;margin-bottom:4px}
+#gOv .ovh div b,#gOv .ovn b{display:inline;color:#fff}
+#gOv a.vl{display:block;text-align:center;border:1px solid #4f9bf0;color:#8cc4ff;background:#0d1a2a;border-radius:12px;padding:10px;margin:8px 0;font-weight:700;text-decoration:none}
+#gOv .ovk{margin-top:12px;border:2px solid var(--oc);color:var(--oc);background:#111616;font-size:17px;font-weight:800}
+#gBar{position:fixed;left:10px;right:10px;bottom:12px;z-index:90;display:none;padding:12px;border-radius:12px;font-size:14px;font-weight:700;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.6)}
+#gBar.bo{background:#2a1f10;color:#ffb35c;border:1px solid #ffb35c}
+#gBar.bg{background:#10301d;color:#7be8a8;border:1px solid #3ddc84}
+#gBar.br{background:#2a1313;color:#ff9a97;border:1px solid #e8605c}
+</style></head><body>
+
+
+<h1 class="top">Gıcır GAS parçaları</h1>
+<div class="s"><b>Paket v113 · robot v535 · tüm hesaplar kod v113 · sözleşme B7</b></div>
+<details class="card" id="uyumKart"><summary>Uyum: robot v535 · GAS v113 · sözleşme B7</summary>
+<div class="s">Bu dosya: <b>GAS paketi v113</b> · uyumlu robot: <b>gicir_robot_v535.html</b> (dosya başlığındaki kayda göre) · tüm hesapların kodu: <b>v113</b> · sözleşme: <b>B7</b>. Sayfada <b>YÜKLE</b> etiketi olan parçaları Apps Script'e yapıştır. Bu sürümde işaretli olanlar — Beyin: parca11 + parca13. Merkez: Adres, Kota, Tur, Surum. Tarama (iki hesap): Ayar, Kota, Tur, Surum. Pozisyon: Ayar, Kota, Tur, Surum. Ajans: ajans1 + ajans4 + ajans5 + ajans6. Önce Beyin, sonra Ajans, sonra diğerleri; her hesapta <b>Yeni sürüm</b> dağıt. Kopyalayınca YÜKLE etiketi kalkar. Daha eskiden geliyorsan sayfada kırmızı görünen parçaların hepsini yapıştır.</div>
+<div class="warn">Başka bir robot dosyası verirsen, onun başındaki "Bulut sözleşmesi" de <b>B7</b> olmalı. Farklıysa ya da yazmıyorsa: <b>UYUMSUZ DOSYA</b>.</div>
+<div class="s"><b>Robot kendisi de kontrol eder:</b> her hesabın en altındaki <b>Surum</b> parçası (Beyin parca13, Ajans ajans6, Merkez 19, Tarama 10, Pozisyon 11) hesabın sürümünü ve sözleşmesini telefona söyler. Telefonda <b>Ayarlar &gt; Bulut (GAS)</b> sayfasındaki <b>Bulut (GAS) Uyumu</b> kartı UYUMLU / UYUMSUZ / GÜNCELLEME GEREKLİ diye gösterir. Bir hesapta bir parça değişince o hesabın Surum parçasını da yapıştır, sonra <b>Yeni sürüm</b> dağıt.</div>
+<div class="s">Eşleşen çiftler:<br>• robot v535 ↔ GAS v113 · sözleşme B7 · uyumlu (dosya düzeyinde; eş, dosya başlığındaki kayda göre) · 17.12.2026<br>• robot v511 ↔ GAS v109 · sözleşme B7 · uyumlu (dosya düzeyinde) · 16.12.2026<br>• robot v494 ↔ GAS v101 · sözleşme B7 · uyumlu (dosya düzeyinde) · 15.12.2026<br>• robot v493 ↔ GAS v100 · sözleşme B7 · uyumlu (dosya düzeyinde) · 15.12.2026<br>• robot v492 ↔ GAS v99 · sözleşme B7 · uyumlu (dosya düzeyinde) · 15.12.2026<br>• robot v491 ↔ GAS v98 · sözleşme B7 · uyumlu (dosya düzeyinde) · 15.12.2026<br>• robot v490 ↔ GAS v97 · sözleşme B7 · uyumlu (dosya düzeyinde) · 15.12.2026<br>• robot v489 ↔ GAS v97 · sözleşme B7 · uyumlu (dosya düzeyinde) · 15.12.2026<br>• robot v488 ↔ GAS v97 · sözleşme B7 · uyumlu (dosya düzeyinde) · 15.12.2026<br>• robot v487 ↔ GAS v97 · sözleşme B7 · uyumlu (dosya düzeyinde) · 15.12.2026<br>• robot v486 ↔ GAS v97 · sözleşme B7 · uyumlu (dosya düzeyinde) · 15.12.2026<br>• robot v485 ↔ GAS v97 · sözleşme B7 · uyumlu (dosya düzeyinde) · 15.12.2026<br>• robot v484 ↔ GAS v97 · sözleşme B7 · uyumlu (dosya düzeyinde) · 15.12.2026<br>• robot v483 ↔ GAS v97 · sözleşme B7 · uyumlu (dosya düzeyinde) · 15.12.2026<br>• robot v482 ↔ GAS v96 · sözleşme B7 · uyumlu (deneme ortamında) · 14.12.2026<br>• robot v481 ↔ GAS v95 · sözleşme B6 · uyumlu (deneme ortamında)<br>• robot v480 ↔ GAS v95 · sözleşme B6 · uyumlu (deneme ortamında)<br>• robot v480 ↔ GAS v94 · sözleşme B6 · uyumlu (deneme ortamında)<br>• robot v464 ↔ GAS v88 · sözleşme B6 · uyumlu (deneme ortamında) · 13.12.2026<br>• robot v390 ↔ GAS v80 · uyumlu · 06.12.2026<br>• robot v391 ↔ GAS v81 (parçalar v80) · uyumlu · 06.12.2026<br>• robot v392 ↔ GAS v81 (parçalar v80) · uyumlu · 06.12.2026<br>• robot v393 ↔ GAS v82 · sözleşme B2 · uyumlu · 06.12.2026<br>• robot v428 ↔ GAS v83 · sözleşme B3 · uyumlu (dosya düzeyinde) · 09.12.2026<br>• robot v463 ↔ GAS v87 · sözleşme B5 · uyumlu (dosya düzeyinde) · 12.12.2026<br>• robot v436 ↔ GAS v86 (parçalar v85) · sözleşme B4 · uyumlu (dosya düzeyinde) · 10.12.2026<br>• robot v432 ↔ GAS v85 · sözleşme B4 · uyumlu (dosya düzeyinde) · 10.12.2026<br>• robot v431 ↔ GAS v84 · sözleşme B4 · uyumlu (dosya düzeyinde) · 09.12.2026</div>
+<div class="s">Bu not parçaların dışındadır; not değişince parçalar kırmızıya dönmez.</div>
+</details>
+<div class="s" style="margin:8px 0 2px">Google hesapları — satıra dokun, altı açılsın. <span class="lg r">● kırmızı</span> güncellendi, kopyala · <span class="lg g">● yeşil</span> güncel.</div>
+<div class="card" id="pkgKart"><div class="big" style="font-size:17px">📂 Paket dosyası</div>
+ <div class="chip r" id="pkgBanner" style="display:none">⚠ GAS parçaları yüklü değil. Telefondaki tam paket dosyasını seç.</div>
+ <div class="s">Parçalar yalnız bu sayfanın belleğinde durur, sayfa yenilenince silinir, hiçbir yere yüklenmez. Tam dosyada zaten yüklüdür.</div>
+ <button class="gb" onclick="pkgPick()">📂 Paket dosyasını seç</button><input type="file" id="pkgFile" accept=".html,text/html" style="display:none" onchange="pkgLoad(this)"></div>
+<details class="card" id="gkKart"><summary>📘 REHBER — nerede ne yapılır</summary>
+ <div class="s">GitHub, Google Cloud, Drive paylaşımı, dağıtım ve sorun giderme. Her adımda ne yapılacağı, neyin kopyalanıp nereye yapıştırılacağı ve gidilecek adres yazılı. Bağlantılara dokunursan o sayfa açılır. «Bu adımı tamamladım» işareti bu tarayıcıda kalır.</div>
+ <div class="chip" id="gkChip"></div><div id="gkSteps"></div>
+</details>
+<div id="accList"></div>
+<div class="warn" id="depoUyari" style="display:none">⚠ Bu tarayıcı kopyalama kayıtlarını saklayamıyor (dosya <code>content://</code> gibi bir adresten açıldığında olabilir). Renkler yalnız sayfa açıkken geçerli; sayfayı kapatıp açınca kayıtlar sıfırlanır. Değişmiş parçalar yine kırmızı (YÜKLE) görünür.</div>
+<button class="g" style="margin:6px 0" onclick="accAdd()">＋ hesap ekle</button>
+
+<div id="hold" style="display:none"><div id="accPanel">
+<div class="s" id="aInfo"></div>
+<h2 id="baslik">Gıcır Beyin GAS — 13 parça, tek sayfa (v82)</h2>
+<div class="s">Sıra önemli: <b id="sira">parca1 … parca13</b>, Apps Script'te alt alta; <span id="sonuncu">parca13 en altta.</span> Aşağıdaki sihirbaz seni parça parça götürür.</div>
+<div class="warn">Apps Script'te bir parçanın dosyası zaten varsa yeni dosya açma: içini tamamen silip yeni parçayı yapıştır. Elle değişiklik yaptığın bir parçayı yapıştırırsan o değişiklik gider.</div>
+
+<div class="card wzc" id="wiz">
+ <div class="big" id="wTitle"></div>
+ <div id="wName" style="font-size:14px;margin-top:2px"></div>
+ <div class="s" id="wInfo"></div>
+ <div class="chip" id="wChip"></div>
+ <ol class="s" style="margin:6px 0">
+  <li>Apps Script'te <b>+ → Komut dosyası</b>, adı <code id="wFile"></code> (zaten varsa içini sil).</li>
+  <li>Aşağıdan <b>Kopyala</b> → dosyaya <b>yapıştır</b> → kaydet.</li>
+  <li>Editörde son satır numarası yaklaşık <b id="wLines"></b> olmalı.</li>
+ </ol>
+ <button id="bCopy" onclick="copyPart(cur)">📋 Bu parçayı kopyala</button>
+ <button class="gb" id="gSendCur" onclick="gSend([cur])">☁ Bu parçayı Apps Script'e yaz</button>
+ <div class="chip" id="gChipCur"></div>
+ <div class="chip r" id="gChipErr" style="display:none"></div>
+ <div class="s" id="wMsg"></div>
+ <button class="alt" onclick="doneNext()"><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Yapıştırdım → sonraki parça</button>
+ <div class="row"><button class="g" onclick="go(cur-1)">← önceki</button><button class="g" onclick="dl(cur)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5 M4.8 7.2L8 10.4l3.2-3.2 M3 13h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>.gs indir</button><button class="g" onclick="go(cur+1)">atla →</button></div>
+ <div class="s" style="margin:12px 0 0">Parçalar: <span class="lg r">◌ kırmızı kesik çizgi</span> kopyalanacak (YÜKLE) · <span class="lg g">○ yeşil düz çizgi</span> bu sayfadan kopyalandı · <span class="lg b">○ soluk yeşil</span> önceden kurulu sayıldı (bu sayfadan kopyalanmadı) · dönen beyaz kesik halka şu an sıradaki. Numaraya dokununca o parçaya geçer (kopyalamaz); kopyalamak için yukarıdaki <b>Kopyala</b> düğmesine bas.</div>
+ <div class="dots" id="dots"></div>
+</div>
+
+
+<div class="card" id="bulutKart">
+ <div class="big" style="font-size:17px">☁ Apps Script'e gönder</div>
+ <div class="s" id="gAcc"></div>
+ <button class="gb" id="gSendAll" onclick="gSend(staleList(ACC[ai]))">☁ Kırmızı parçaların hepsini yaz</button>
+ <div class="row"><button class="gb" onclick="gAllWrite()">☁ Tüm hesaplara yaz</button><button class="gb" onclick="gAllDeploy()">🚀 Tümünde dağıt</button></div>
+ <div class="chip o" id="gMsg" style="white-space:pre-wrap;word-break:break-word"></div>
+ <div class="chip" id="gChipDep"></div>
+ <div class="row"><button class="gb" id="gDepOld" onclick="gDeploy('mevcut')">🚀 Mevcut dağıtımı güncelle</button><button class="gb" id="gDepNew" onclick="gDeploy('yeni')">＋ Yeni dağıtım</button></div>
+ <details class="mt" id="gSet"><summary>🔑 Google bağlantısı</summary>
+  <div class="s">Anahtar yalnız bellekte durur (kaydedilmez), sayfayı kapatınca silinir, yaklaşık 55 dk geçerlidir. İzinler: script.projects ve script.deployments.</div>
+  <label>Google Client ID (sayfa https adresinden açılıyorsa)</label><input id="gCid" autocomplete="off" onchange="lsSet('gx_cid',this.value.trim())">
+  <button class="g" onclick="gConnect()">Google ile bağlan</button>
+  <label>veya erişim anahtarı yapıştır (content:// ile açılıyorsa)</label><input id="gTokIn" type="password" autocomplete="off">
+  <button class="g" onclick="gUseTok()">Anahtarı kullan</button>
+  <button class="g" onclick="gBackupDl()">⬇ Son yedeği indir (.json)</button>
+  <div class="s">Her hesapta bir kez: script.google.com/home/usersettings → Google Apps Script API: Açık. Ayrıca Apps Script API'si etkin bir Google Cloud projesi ve OAuth istemcisi gerekir.</div>
+ </details>
+</div>
+
+<details class="card" id="beyinKurulum"><summary>Kurulum sonrası yapılacaklar (Beyin)</summary>
+ <ol>
+  <li><code>ogEgit</code> → Çalıştır (Öngörü modellerini yeniden eğitir; günlükte hata olmamalı).</li>
+  <li><code>arsivElleCalistir</code> → Çalıştır. "Spreadsheets timed out" derse <b>1-2 dk bekleyip tekrar çalıştır</b> (her çalıştırma kaldığı yerden sürer); <code>arsivDurum</code>'da 7 sekmenin hepsinde arşiv satırı görünene kadar.</li>
+  <li><code>beyinRaporuLog</code> ve <code>ongoruRaporuLog</code> → Çalıştır, Yürütme günlüğünde rapor görünmeli.</li>
+  <li><code>sqKurulum</code> → Çalıştır (ilk seferde izin ister, onayla). Günlükte "TAMAM" ve bir sonuç satırı görünmeli.</li>
+  <li>Dağıt → Dağıtımları yönet → MEVCUT dağıtımın kalem simgesi → <b>Yeni sürüm</b> → Dağıt. (Yeni dağıtım OLUŞTURMA, adres değişmesin.) Kodda her değişiklikten sonra bu adım gerekir.</li>
+  <li><b>CoinMarketCap (v60) — birinci kaynak:</b> Beyin hesabında <code>Proje ayarları → Komut dosyası özellikleri</code> bölümüne <code>CMC_KEY</code> adıyla CoinMarketCap anahtarını, ikinci anahtarın varsa <code>CMC_KEY_BACKUP</code> adıyla ELLE ekle (anahtarları koda, sayfaya, telefona YAZMA). Birincide hata olursa (ağ, 5xx, dakika sınırı) 3 sn sonra yedek denenir; kalıcı hatada (geçersiz anahtar, kredi bitti) hemen yedeğe geçilir ve bozuk anahtar süresince beklemeye alınır; ikisi de olmazsa CoinGecko. Parça 1, 2, 3, 4 ve 11'i yapıştırıp <b>Yeni sürüm</b> dağıt, sonra <code>cmcTest</code> çalıştır (2 kredi harcar, BTC.D/ETH.D/USDT.D/toplam değeri yazar), <code>cmcDurum</code> ile plan ve kalan krediyi gör (kredi harcamaz). Sıra: CoinMarketCap → CoinGecko → (genişlikte) Hyperliquid. Global veri 10 dk'da bir, USDT ve ilk 100 coin 20 dk'da bir çekilir (~6.480 kredi/ay, Basic plan 10.000). Kaynak değişince eski kaynaktan kalan MarketHistory satırları 24s referansına ve Hızlı İstatistik deltalarına katılmaz ("—"; yaklaşık 24 saatte dolar). CMC_KEY yoksa eski davranış (CoinGecko) sürer.</li>
+  <li><b>v57 Properties azaltma:</b> kodu yapıştırıp <b>Yeni sürüm</b> dağıttıktan sonra <code>propsRapor</code> çalıştır. Eski tekil anahtarlar (<code>PREV_*</code>, <code>LAST_LOG_TS*</code>, <code>COMBO_*</code>, <code>TD_LAST_*</code>, <code>MACRO_CACHE_*</code>) ilk tick'te kendiliğinden gruplara (<code>PREV</code>, <code>LAST_LOG</code>, <code>COMBO</code>, <code>TD_LAST</code>, <code>MACRO_CACHE</code>) devralınıp silinir, veri kaybolmaz. <code>MAIN_SHEET_M30H2_COL_FIX_DONE</code> bayrağı bilerek tekil kaldı: silinirse kolon kaydırma onarımı yeniden çalışıp ScoreHistory'yi bozar.</li>
+  <li>Telefonda Gıcır → Beyin → rapor düğmeleri. ~30 dk sonra Squeeze penceresinde "Kaynak: GAS" yazmalı, OI satırı dolmalı (ilk sonuç ~5 dk içinde, OI/1 sa değişimi 30 dk sonra).</li>
+ </ol>
+ <div class="s">Sonradan: birkaç gün sonra <code>sqRapor</code> → Çalıştır (uyarıların sonradan işe yarayıp yaramadığını ölçer; ayrı olay sayısı 10'un altındaysa şanstan ayırt edilemez). Squeeze'i kapatmak için parca12 başındaki <code>SQ_ON_=true</code> → <code>false</code>, kaydet, yeni sürüm; telefon kendi hesabına döner.</div>
+</details>
+<details class="card" id="merkezKartKurulum" style="display:none"><summary>Merkez kurulum adımları</summary>
+ <div class="s">Tüm hesapların bilgisini toplayan tek karar merkezi. Telefon uygulaması YALNIZ bu adrese bağlanır; Tarama ve Pozisyon hesaplarının adresini telefon bilmez.</div>
+ <ol>
+  <li><b>E-Tablo aç:</b> bu hesapla (<code>sheets.google.com</code>) boş bir E-Tablo aç, adı "Gıcır Merkez". <b>Uzantılar → Apps Script</b> ile proje aç (proje E-Tabloya bağlı olmalı).</li>
+  <li><b>Saat dilimi:</b> Proje Ayarları (dişli) → Saat dilimi: <b>(GMT+03:00) İstanbul</b>.</li>
+  <li><b>19 dosyayı sırayla yapıştır:</b> Ayar, Adres, Depo, Kota, Tetikleyici, Toplama, Cikis, Karar, Filtre, Siparis, Kasa, Yorum, Kombinasyon, Cumle, Piyasa, Skor, Telegram, Tur, Surum (sürüm kimliği, en altta). Yorum…Skor şimdilik yalnız başlık içerir, yine de aç (sıra bozulmasın). <code>Kod.gs</code>'nin içini sil, adını Ayar yap.</li>
+  <li><b>Anahtarlar</b> (Dişli → Komut dosyası özellikleri): <code>g_gas_secret</code> (yeni, uzun bir gizli kod; telefondaki GİZLİ KOD ile aynı), <code>g_tg_token</code>, <code>g_tg_chatid</code>, <code>g_tg_firsat_token</code>, <code>g_tg_firsat_chatid</code>. Pozisyon kurulunca <code>pozisyon_url</code>. İsteğe bağlı: <code>tarama1_url</code>, <code>tarama2_url</code>, <code>pozisyon_secret</code>.</li>
+  <li><b>Web uygulaması:</b> Dağıt → Yeni dağıtım → Web uygulaması → Çalıştıran: <b>Ben</b>, Erişim: <b>Herkes</b>. Çıkan <code>/exec</code> adresi: telefonun "WEB APP URL"ü ve Tarama/Pozisyon'un <code>merkez_url</code>'si olur.</li>
+  <li><b>Kur:</b> <code>merkezKurulum</code> çalıştır (izin ister, onayla). Sonra <code>merkezTest</code>.</li>
+  <li><b>Ayarlar sayfası (v57):</b> telefondan gelen ayarlar (Çıkış Sistemi, sipariş, simülasyon, strateji listesi…) Script Properties'e değil bu E-Tablonun <b>\"Ayarlar\"</b> sayfasına yazılır; sayfa ilk senkronda kendiliğinden açılır. <b>Kaynak telefondur</b>: sayfaya elle yazdığın değer bir sonraki senkronda ezilir, orayı yalnız görüntü olarak kullan. Gizliler, <code>g_trading_engine</code>, <code>g_sim_mode</code>, <code>g_robot_active_set</code>, <code>g_active_exchange</code>, <code>g_phone_heartbeat_ts</code> ve kasa kayıtları Script Properties'te kalır (devir/şalter anahtarları E-Tablodan okunmaz). Ayarlar sayfası okunamazsa ve önbellek de yoksa Pozisyon'a <b>emir adayı gönderilmez</b>.</li>
+  <li><b>Properties sayısı:</b> <code>propsRapor</code> çalıştır (yalnız adları ve boyutları yazar, değer yazmaz); 50'nin altında olmalı. Bu sürümden ÖNCE kurulum yaptıysan bir kez <code>merkezPropsGoc</code> çalıştır (eski ayar/durum kayıtlarını yeni yerlerine taşır, eskileri siler).</li>
+  <li><b>İsteğe bağlı ayarlar</b> (Komut dosyası özellikleri): fırsat bildirimi telefon gibi yalnız <b>simülasyon açıkken</b> gider; her zaman istersen <code>g_gas_bildirim_her_zaman</code> = <code>1</code>. Dosya çıkış sinyali / yarış izleme telefonda yoktur, varsayılan <b>kapalı</b>; açmak için <code>g_gas_dosya_cikis</code> = <code>1</code> (yalnız Çıkış Modu Pasif/Yarış iken işler).</li>
+  <li><b>Eşitleme:</b> Telefondaki her ayar (zaman dilimi, Çıkış Sistemi, sipariş otomasyonu, borsa ayarları dahil) değişince yaklaşık 1 saniye içinde kendiliğinden GAS'a gider; elle "GAS'a Gönder" yapman gerekmez. Kodu her güncellediğinde ilgili hesapta: Dağıt → Dağıtımları yönet → mevcut dağıtımın kalemi → <b>Yeni sürüm</b> → Dağıt.</li>
+  <li><b>Telefon:</b> Ayarlar → Web App URL = Merkez adresi, Gizli Kod = <code>g_gas_secret</code> → Bağlantıyı Kaydet → "GAS'a Gönder (Otomatik Aktar)". Bitget anahtarları Pozisyon'a iletilir ve Merkez'den silinir.</li>
+  <li><b>İzle:</b> adresin sonuna <code>?action=durum&amp;secret=GIZLI_KOD</code> ekleyip tarayıcıda aç: tarama hesaplarının canlılığı, yetki, son tur görünür.</li>
+ </ol>
+ <div class="warn">Yetki kuralı telefondaki gibidir: Telefon = GAS hiç yeni işlem/bildirim açmaz. Otomatik = telefon nabzı 2 dk içinde geliyorsa telefon, gelmiyorsa GAS. GAS = yalnız GAS. Simülasyon açıksa gerçek emir gitmez.</div>
+</details>
+<details class="card" id="taramaKartKurulum" style="display:none"><summary>Tarama kurulum adımları</summary>
+ <div class="s">Bitget'te hacme göre ilk 60 coinin yarısını tarar, sonucu Merkez'e gönderir. Tarama-1 ve Tarama-2'de aynı kod durur; fark yalnız <code>tarama_no</code>. Bu hesap: <b>Tarama-<span id="trNo">1</span></b>.</div>
+ <ol>
+  <li><b>Proje aç:</b> <code>script.google.com</code> → Yeni proje → "Gıcır Tarama".</li>
+  <li><b>Saat dilimi:</b> Proje Ayarları (dişli) → Saat dilimi: <b>(GMT+03:00) İstanbul</b>.</li>
+  <li><b>10 dosyayı sırayla yapıştır:</b> Ayar, Depo, Kota, Borsa, Gosterge, Cikis, Strateji, Havuz, Tur, Surum (sürüm kimliği, en altta).</li>
+  <li><b>Anahtarlar:</b> <code>g_gas_secret</code>, <code>merkez_url</code> (Merkez'in /exec adresi), <code>tarama_no</code> = <b><span id="trNo2">1</span></b>. Merkez'in gizli kodu farklıysa ek olarak <code>merkez_secret</code>.</li>
+  <li><b>Web uygulaması:</b> Dağıt → Yeni dağıtım → Web uygulaması (Ben / Herkes). Adresi Merkez'de <code>tarama1_url</code> ya da <code>tarama2_url</code> olarak yaz (telefondaki tarama sıklığı penceresi için; zorunlu değil).</li>
+  <li><b>Kur ve dene:</b> <code>taramaKurulum</code> → <code>taramaTest</code>. Günlükte "Bu hesapta 30 coin sonucu var" yazmalı.</li>
+ </ol>
+ <div class="warn">Sinyal mum kapanınca yeniden hesaplanır; Strateji / Yön Filtresi / Çıkış Sistemi / kod stratejisi ayarı değişirse en geç 5 dk içinde hemen yeniden hesaplanır. Borsa yeni mum satırını henüz vermediyse ilk 3 dk beklenir (bayat mum koruması). ATR Wilder, TP/SL telefondaki Çıkış Sistemi ile aynı (Aktif/Pasif/Yarış × ATR/Fib/İz Süren). Günlük istek: yaklaşık 3.000-4.500; Kota dosyası her isteği sayar (v57: sayaç tek <code>KOTA</code> özelliğinde, 8 gün tutulur; eski <code>fetchSayisi_…</code> özellikleri kendiliğinden silinir).</div>
+</details>
+<details class="card" id="pozisyonKartKurulum" style="display:none"><summary>Pozisyon kurulum adımları</summary>
+ <div class="s">Bitget API anahtarı ve gerçek emirler YALNIZ bu hesapta durur. Merkez emir bildirir, bu hesap borsaya gönderir.</div>
+ <ol>
+  <li><b>Proje aç:</b> <code>script.google.com</code> → Yeni proje → "Gıcır Pozisyon". <b>İsteğe bağlı:</b> gerçek işlem defterini (RealTrades sayfası) istersen boş bir E-Tablo açıp <b>Uzantılar → Apps Script</b> ile aç; E-Tablo yoksa defter atlanır, takip ve bildirimler yine çalışır.</li>
+  <li><b>Saat dilimi:</b> Proje Ayarları (dişli) → Saat dilimi: <b>(GMT+03:00) İstanbul</b>.</li>
+  <li><b>11 dosyayı sırayla yapıştır:</b> Ayar, Imza, Kota, Borsa, Cikis, Defter, Emir, Koruma, Komut, Tur, Surum (sürüm kimliği, en altta).</li>
+  <li><b>Anahtarlar:</b> <code>g_gas_secret</code> (bu hesabın kendi gizli kodu olabilir; Merkez'de <code>pozisyon_secret</code> olarak yaz), <code>merkez_url</code>. Bitget anahtarları (<code>g_bitget_apikey</code>, <code>g_bitget_secret</code>, <code>g_bitget_passphrase</code>) telefondan "GAS'a Gönder" ile otomatik gelir; elle de yazabilirsin.</li>
+  <li><b>Web uygulaması:</b> Dağıt → Yeni dağıtım → Web uygulaması (Ben / Herkes). Adresi Merkez'de <code>pozisyon_url</code> olarak yaz.</li>
+  <li><b>Kur:</b> <code>pozisyonKurulum</code> çalıştır (her dakika açık işlemleri izler). Varsayılan mod <b>GÖLGE</b>: YENİ gerçek emir açılmaz. <code>pozisyonTest</code> ile bağlantıyı dene.</li>
+  <li><b>Properties (v57):</b> ayarlar tek <code>AYAR</code>, durum bilgileri tek <code>DURUM</code>, istek sayacı tek <code>KOTA</code> JSON özelliğindedir. Gizliler, <code>g_gas_kill_switch</code>, <code>g_gas_auto_*</code>, <code>g_pozisyon_mod</code> ve sembol-başı emir kayıtları (<code>g_gas_auto_traded_&lt;coin&gt;</code>, <code>g_ilp_lastaction_bitget_&lt;coin&gt;</code>, <code>rt_&lt;coin&gt;</code>) ayrı özellik olarak kalır: acil durdurma tek adımda okunur, cooldown kayıtları birbirini ezmez (çift emir olmaz). Süresi dolan sembol kayıtları kendiliğinden silinir. <code>propsRapor</code> toplamı ve boş yeri gösterir (değer yazmaz). Eski kurulum varsa bir kez <code>pozisyonPropsGoc</code>.</li>
+  <li><b>Canlıya alma (bilinçli adım):</b> yalnız her şey gölgede doğru göründükten sonra <code>pozisyonCanli</code> çalıştır. Geri almak: <code>pozisyonGolge</code>. Acil durdurma: <code>emergencyStop</code> (yeni emirleri durdurur; açık işlemlerin izlenmesi sürer).</li>
+ </ol>
+ <div class="warn">Bu hesap: telefondaki önerilen kaldıraç/bakiye %'siyle emir açar, Giriş Emri Modu'na (Market/Limit/Hibrit) uyar, açtığı pozisyonu dakikada bir izler (iz süren stop borsada güncellenir, kapanınca telefonla aynı kapanış mesajı gider). Aynı coin için bekleme 15 dk (telefon gibi); gerçek parada daha uzun için <code>g_gas_auto_cooldown_hours</code> yaz. İsteğe bağlı: E-Tablo defteri, dosya çıkışı / yarış (<code>g_gas_dosya_cikis</code>=1, varsayılan kapalı). <b>İzole Kayıp Koruması</b> (Motor sayfasından aktif edilmişse) izole marjinli açık gerçek pozisyonlara bakar; yalnız GAS yetkiliyken VE telefon kapalıyken (2 dk nabızsız) işlem yapar; telefon açıkken koruma telefonda çalışır (çift marjin eklenmesin). Pozisyon projesine <code>merkez_url</code> ve <code>g_gas_secret</code> yazılmazsa bu koruma çalışmaz (günlüğe uyarı düşer), acil durdurma açıkken marjin eklemez, yalnız uyarır. <b>Bekleyen siparişler</b> Merkez'de (Siparis dosyası) çalışır; telefon tarafında <b>gicir_robot_v302.html veya sonrası (şu an v303)</b> (sipariş eşitlemesi eklenmiş sürüm) kullanılmalı: telefon sipariş listesini zaten otomatik yollar, GAS bunu birleştirir; v302 ise GAS'ın ilerlettiği durumu (onay bekliyor, tetiklendi, hata) telefona yansıtır ve motor GAS iken siparişin çift işlenmesini önler. Hâlâ yok: sanal limit emir, Piyasa Filtresi, Gıcır Yorum/Piyasa/Skor (Faz 2).</div>
+</details>
+<details class="card" id="ajansKurulum" style="display:none"><summary>Ajans kurulum adımları</summary>
+ <div class="s">Ajans (haber + önemli haberler + AI özet) telefon kapalıyken de çalışsın diye ayrı hesapta, ayrı projede durur. Kod telefon uygulamasındaki Ajans'ın aynı davranışını yapar.</div>
+ <ol>
+  <li><b>Proje aç:</b> Chrome'da bu hesapla (<span id="ajHesap">hesap</span>) <code>script.google.com</code> → <b>Yeni proje</b> → adı "Gıcır Ajans".</li>
+  <li><b>Parçaları yapıştır:</b> projedeki <code>Kod.gs</code>'nin içini sil, yukarıdaki sihirbazdan <code>ajans1</code>'i yapıştır. <b>+ → Komut dosyası</b> ile 5 dosya daha aç, sırayla <code>ajans2</code>, <code>ajans3</code>, <code>ajans4</code>, <code>ajans5</code>, <code>ajans6</code>'yı yapıştır. Hepsini kaydet.</li>
+  <li><b>Kur:</b> üstteki fonksiyon listesinden <code>ajansKurulum</code> seç → <b>Çalıştır</b>. İzin isterse onayla (Gelişmiş → Gıcır Ajans'a git). Günlükte "Kurulum tamam" yazmalı. Tablo ve 5 dakikalık tetikleyici kendiliğinden kurulur.</li>
+  <li><b>Anahtarları gir:</b> Proje Ayarları (dişli) → "Komut dosyası özellikleri" → özellik ekle. Telegram için <code>AJ_TG_TOKEN</code> ve <code>AJ_TG_CHATID</code>; yapay zekâ için <code>AJ_GEMINI_KEY</code> ve/veya <code>AJ_GROQ_KEY</code> (telefon uygulamasının Ajans ayarlarındaki aynı değerler). Anahtarları koda yazma.</li>
+  <li><b>Dene:</b> sırayla <code>ajansTestHaber</code>, <code>ajansTestTelegram</code>, <code>ajansTestAi</code> çalıştır. Günlükte her kaynağın yanında "N haber" yazmalı; "HATA" yazan olursa bana yaz.</li>
+  <li><b>Aç:</b> özelliklerde <code>AJ_TG</code> = <code>aktif</code> (haber Telegram'ı), <code>AJ_AI</code> = <code>aktif</code> (AI özet), <code>AJ_AI_TG</code> = <code>aktif</code> (AI özeti Telegram'a). İlk turda Telegram'a haber yağmasın diye ilk tur göndermez.</li>
+  <li><b>İzle:</b> <code>ajansDurum</code> çalıştır: son tur süresi, günlük istek sayısı ve günlük toplam tetikleyici süresi görünür. Sınırlar: ~20.000 istek ve ~90 dk (ücretsiz hesap).</li>
+  <li><b>AI Veri Genel Yorum (bulutta):</b> <b>Dağıt → Dağıtımları yönet → Yeni sürüm</b> yap. Komut dosyası özelliklerindeki <code>AJ_ANAHTAR</code> değerini telefonda <b>Ayarlar &gt; Bulut (GAS) &gt; GAS Hesapları</b> içindeki "Ajans gizli kodu" kutusuna yapıştır. Yorumun anahtarları, aralığı ve Telegram ayarı telefondan kendiliğinden gelir. Ardından Beyin hesabında da parca8 güncel ve dağıtılmış olmalı. Denemek için <code>yorumTest</code> çalıştır.</li>
+ </ol>
+ <div class="warn">Telefon uygulamasındaki Ajans Telegram'ı ve GAS'taki <code>AJ_TG</code> aynı anda açık olursa her haber iki kez gelir. GAS'ı denerken uygulamadaki Ajans Telegram'ını pasif yap.</div>
+ <div class="s">Telefon uygulamasının Ajans ekranını GAS'tan okutmak sonraki adım: <code>ajansTick</code> haberleri ve AI özeti tabloya yazar, "Yeni sürüm → Dağıt" ile web uygulaması açılınca uygulama <code>?action=haberler</code>, <code>zarf</code>, <code>ai</code> adreslerinden okuyabilir.</div>
+</details>
+
+<details class="card" id="listCard" open><summary id="listSum">📋 Tüm parçalar</summary>
+<div id="setBeyin">
+<div class="pb" id="pb1"><div class="ph"><div class="pt"><b>parca1</b></div><div class="pd">v37 çekirdek 1/3</div></div><div class="s" id="pi1"></div><button class="b2" onclick="copyPart(0)">📋 parca1 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="p1" readonly></textarea></details></div>
+<div class="pb" id="pb2"><div class="ph"><div class="pt"><b>parca2</b></div><div class="pd">v84 çekirdek 2/3: geçmiş tablosuna Kripto Duygu kolonu, ?action=markethist'e oi + fng</div></div><div class="s" id="pi2"></div><button class="b2" onclick="copyPart(1)">📋 parca2 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="p2" readonly></textarea></details></div>
+<div class="pb" id="pb3"><div class="ph"><div class="pt"><b>parca3</b></div><div class="pd">v37 çekirdek 3/3</div></div><div class="s" id="pi3"></div><button class="b2" onclick="copyPart(2)">📋 parca3 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="p3" readonly></textarea></details></div>
+<div class="pb" id="pb4"><div class="ph"><div class="pt"><b>parca4</b></div><div class="pd">v37 ek: Script Properties temizliği</div></div><div class="s" id="pi4"></div><button class="b2" onclick="copyPart(3)">📋 parca4 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="p4" readonly></textarea></details></div>
+<div class="pb" id="pb5"><div class="ph"><div class="pt"><b>parca5</b></div><div class="pd">v38c BTC Öngörü Motoru</div></div><div class="s" id="pi5"></div><button class="b2" onclick="copyPart(4)">📋 parca5 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="p5" readonly></textarea></details></div>
+<div class="pb" id="pb6"><div class="ph"><div class="pt"><b>parca6</b></div><div class="pd">v39 Alt Piyasa Öngörüsü</div></div><div class="s" id="pi6"></div><button class="b2" onclick="copyPart(5)">📋 parca6 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="p6" readonly></textarea></details></div>
+<div class="pb" id="pb7"><div class="ph"><div class="pt"><b>parca7</b></div><div class="pd">v40 Arşiv — veri artık silinmez</div></div><div class="s" id="pi7"></div><button class="b2" onclick="copyPart(6)">📋 parca7 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="p7" readonly></textarea></details></div>
+<div class="pb" id="pb8"><div class="ph"><div class="pt"><b>parca8</b></div><div class="pd">v88 doGet: ?action=yorum_veri eklendi · v84 ?action=istatistik (v82 ?action=surum, v56 Beyin Raporu + ?action=composite) — Beyin'i YENİ SÜRÜM dağıt</div></div><div class="s" id="pi8"></div><button class="b2" onclick="copyPart(7)">📋 parca8 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="p8" readonly></textarea></details></div>
+<div class="pb" id="pb9"><div class="ph"><div class="pt"><b>parca9</b></div><div class="pd">v42 Öngörü Raporu (Zamanlama testi)</div></div><div class="s" id="pi9"></div><button class="b2" onclick="copyPart(8)">📋 parca9 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="p9" readonly></textarea></details></div>
+<div class="pb" id="pb10"><div class="ph"><div class="pt"><b>parca10</b></div><div class="pd">v42 Kaynak temizliği (Bybit/takvim)</div></div><div class="s" id="pi10"></div><button class="b2" onclick="copyPart(9)">📋 parca10 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="p10" readonly></textarea></details></div>
+<div class="pb" id="pb11"><div class="ph"><div class="pt"><b>parca11</b></div><div class="pd">v84 İstatistik önbelleği (ek istek yok) · v45 CoinMarketCap birinci kaynak + CoinGecko yedek · v43 düzeltmeleri</div></div><div class="s" id="pi11"></div><button class="b2" onclick="copyPart(10)">📋 parca11 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="p11" readonly></textarea></details></div>
+
+
+<div class="pb" id="pb12"><div class="ph"><div class="pt"><b>parca12</b></div><div class="pd">v45 Squeeze + borsa teyidi (GAS) — EN ALTTA</div></div><div class="s" id="pi12"></div><button class="b2" onclick="copyPart(11)">📋 parca12 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="p12" readonly></textarea></details></div>
+<div class="pb" id="pb13"><div class="ph"><div class="pt"><b>parca13</b></div><div class="pd">v113 sürüm kimliği (sözleşme B7) — EN ALTTA</div></div><div class="s" id="pi13"></div><button class="b2" onclick="copyPart(12)">📋 parca13 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="p13" readonly></textarea></details></div>
+</div>
+<div id="setMerkez" style="display:none">
+<div class="pb" id="mb1"><div class="ph"><div class="pt"><b>1 · Ayar</b></div><div class="pd">sabitler, ayar okuma, gizli kod</div></div><div class="s" id="mi1"></div><button class="b2" onclick="copyPart(0)">📋 Ayar kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m1" readonly></textarea></details></div>
+<div class="pb" id="mb2"><div class="ph"><div class="pt"><b>2 · Adres</b></div><div class="pd">v85 gercek_pozisyon köprüsü (salt okunur) · telefon ve diğer hesapların konuştuğu web adresi</div></div><div class="s" id="mi2"></div><button class="b2" onclick="copyPart(1)">📋 Adres kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m2" readonly></textarea></details></div>
+<div class="pb" id="mb3"><div class="ph"><div class="pt"><b>3 · Depo</b></div><div class="pd">E-Tablo, kod stratejileri, önbellek</div></div><div class="s" id="mi3"></div><button class="b2" onclick="copyPart(2)">📋 Depo kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m3" readonly></textarea></details></div>
+<div class="pb" id="mb4"><div class="ph"><div class="pt"><b>4 · Kota</b></div><div class="pd">her isteği sayar, günlük kota durumu (telefondaki Kota penceresi)</div></div><div class="s" id="mi4"></div><button class="b2" onclick="copyPart(3)">📋 Kota kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m4" readonly></textarea></details></div>
+<div class="pb" id="mb5"><div class="ph"><div class="pt"><b>5 · Tetikleyici</b></div><div class="pd">tur sıklığı (1/5/10/15/30 dk), durdur ve başlat</div></div><div class="s" id="mi5"></div><button class="b2" onclick="copyPart(4)">📋 Tetikleyici kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m5" readonly></textarea></details></div>
+<div class="pb" id="mb6"><div class="ph"><div class="pt"><b>6 · Toplama</b></div><div class="pd">Tarama sonuçlarını birleştirir, RVOL ile ilk 25 adayı seçer, Bitget fiyat haritası</div></div><div class="s" id="mi6"></div><button class="b2" onclick="copyPart(5)">📋 Toplama kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m6" readonly></textarea></details></div>
+<div class="pb" id="mb7"><div class="ph"><div class="pt"><b>7 · Cikis</b></div><div class="pd">sanal işlemlerin iz süren stopu; isteğe bağlı dosya çıkışı / yarış (varsayılan kapalı)</div></div><div class="s" id="mi7"></div><button class="b2" onclick="copyPart(6)">📋 Cikis kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m7" readonly></textarea></details></div>
+<div class="pb" id="mb8"><div class="ph"><div class="pt"><b>8 · Karar</b></div><div class="pd">fırsat bildirimi, sanal işlem (önerilen kaldıraç), gerçek emir kararı (kim yetkili burada çözülür)</div></div><div class="s" id="mi8"></div><button class="b2" onclick="copyPart(7)">📋 Karar kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m8" readonly></textarea></details></div>
+<div class="pb" id="mb9"><div class="ph"><div class="pt"><b>9 · Filtre</b></div><div class="pd">Piyasa Filtresi: telefondaki 6 kural (Kompozit, Öngörü, Alt/Rotasyon, Birleşik, Baskı, Veri saati); Beyin + takvim verisiyle robot ve siparişleri süzer</div></div><div class="s" id="mi9"></div><button class="b2" onclick="copyPart(8)">📋 Filtre kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m9" readonly></textarea></details></div>
+<div class="pb" id="mb10"><div class="ph"><div class="pt"><b>10 · Siparis</b></div><div class="pd">bekleyen siparişler: telefonun yedeğiyle birleştirme, tetikleme, giriş teyidi, onay akışı, Telegram</div></div><div class="s" id="mi10"></div><button class="b2" onclick="copyPart(9)">📋 Siparis kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m10" readonly></textarea></details></div>
+<div class="pb" id="mb11"><div class="ph"><div class="pt"><b>11 · Kasa</b></div><div class="pd">sanal kasa, simülasyon, iz süren stop, telefon biçiminde mesajlar</div></div><div class="s" id="mi11"></div><button class="b2" onclick="copyPart(10)">📋 Kasa kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m11" readonly></textarea></details></div>
+<div class="pb" id="mb12"><div class="ph"><div class="pt"><b>12 · Yorum</b></div><div class="pd">FAZ 2 (şimdilik boş)</div></div><div class="s" id="mi12"></div><button class="b2" onclick="copyPart(11)">📋 Yorum kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m12" readonly></textarea></details></div>
+<div class="pb" id="mb13"><div class="ph"><div class="pt"><b>13 · Kombinasyon</b></div><div class="pd">FAZ 2 (şimdilik boş)</div></div><div class="s" id="mi13"></div><button class="b2" onclick="copyPart(12)">📋 Kombinasyon kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m13" readonly></textarea></details></div>
+<div class="pb" id="mb14"><div class="ph"><div class="pt"><b>14 · Cumle</b></div><div class="pd">FAZ 2 (şimdilik boş)</div></div><div class="s" id="mi14"></div><button class="b2" onclick="copyPart(13)">📋 Cumle kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m14" readonly></textarea></details></div>
+<div class="pb" id="mb15"><div class="ph"><div class="pt"><b>15 · Piyasa</b></div><div class="pd">FAZ 2 (şimdilik boş)</div></div><div class="s" id="mi15"></div><button class="b2" onclick="copyPart(14)">📋 Piyasa kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m15" readonly></textarea></details></div>
+<div class="pb" id="mb16"><div class="ph"><div class="pt"><b>16 · Skor</b></div><div class="pd">FAZ 2 (şimdilik boş)</div></div><div class="s" id="mi16"></div><button class="b2" onclick="copyPart(15)">📋 Skor kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m16" readonly></textarea></details></div>
+<div class="pb" id="mb17"><div class="ph"><div class="pt"><b>17 · Telegram</b></div><div class="pd">Telegram gönderimi, telefonla aynı mesaj biçimi (anahtarlar yalnız burada)</div></div><div class="s" id="mi17"></div><button class="b2" onclick="copyPart(16)">📋 Telegram kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m17" readonly></textarea></details></div>
+<div class="pb" id="mb18"><div class="ph"><div class="pt"><b>18 · Tur</b></div><div class="pd">her dakika turu, kurulum, test</div></div><div class="s" id="mi18"></div><button class="b2" onclick="copyPart(17)">📋 Tur kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m18" readonly></textarea></details></div>
+<div class="pb" id="mb19"><div class="ph"><div class="pt"><b>19 · Surum</b></div><div class="pd">sürüm kimliği (kod v113, sözleşme B7) — EN ALTTA</div></div><div class="s" id="mi19"></div><button class="b2" onclick="copyPart(18)">📋 Surum kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="m19" readonly></textarea></details></div>
+</div>
+<div id="setTarama" style="display:none">
+<div class="pb" id="tb1"><div class="ph"><div class="pt"><b>1 · Ayar</b></div><div class="pd">sabitler, Merkez bağlantısı, ayar paketi</div></div><div class="s" id="ti1"></div><button class="b2" onclick="copyPart(0)">📋 Ayar kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="t1" readonly></textarea></details></div>
+<div class="pb" id="tb2"><div class="ph"><div class="pt"><b>2 · Depo</b></div><div class="pd">önbellek (büyük metin, coin sonuçları)</div></div><div class="s" id="ti2"></div><button class="b2" onclick="copyPart(1)">📋 Depo kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="t2" readonly></textarea></details></div>
+<div class="pb" id="tb3"><div class="ph"><div class="pt"><b>3 · Kota</b></div><div class="pd">her isteği sayar, günlük kota durumu</div></div><div class="s" id="ti3"></div><button class="b2" onclick="copyPart(2)">📋 Kota kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="t3" readonly></textarea></details></div>
+<div class="pb" id="tb4"><div class="ph"><div class="pt"><b>4 · Borsa</b></div><div class="pd">Bitget coin listesi ve mum verisi</div></div><div class="s" id="ti4"></div><button class="b2" onclick="copyPart(3)">📋 Borsa kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="t4" readonly></textarea></details></div>
+<div class="pb" id="tb5"><div class="ph"><div class="pt"><b>5 · Gosterge</b></div><div class="pd">RSI, EMA, SMA, ATR</div></div><div class="s" id="ti5"></div><button class="b2" onclick="copyPart(4)">📋 Gosterge kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="t5" readonly></textarea></details></div>
+<div class="pb" id="tb6"><div class="ph"><div class="pt"><b>6 · Cikis</b></div><div class="pd">Çıkış Sistemi: TP/SL seviyeleri, iz süren stop</div></div><div class="s" id="ti6"></div><button class="b2" onclick="copyPart(5)">📋 Cikis kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="t6" readonly></textarea></details></div>
+<div class="pb" id="tb7"><div class="ph"><div class="pt"><b>7 · Strateji</b></div><div class="pd">stratejiler, kod stratejileri, birleşik sinyal</div></div><div class="s" id="ti7"></div><button class="b2" onclick="copyPart(6)">📋 Strateji kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="t7" readonly></textarea></details></div>
+<div class="pb" id="tb8"><div class="ph"><div class="pt"><b>8 · Havuz</b></div><div class="pd">60 coin havuzu, RVOL, sonuç üretimi</div></div><div class="s" id="ti8"></div><button class="b2" onclick="copyPart(7)">📋 Havuz kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="t8" readonly></textarea></details></div>
+<div class="pb" id="tb9"><div class="ph"><div class="pt"><b>9 · Tur</b></div><div class="pd">dakikalık tur, kurulum, test</div></div><div class="s" id="ti9"></div><button class="b2" onclick="copyPart(8)">📋 Tur kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="t9" readonly></textarea></details></div>
+<div class="pb" id="tb10"><div class="ph"><div class="pt"><b>10 · Surum</b></div><div class="pd">sürüm kimliği (kod v113, sözleşme B7) — EN ALTTA</div></div><div class="s" id="ti10"></div><button class="b2" onclick="copyPart(9)">📋 Surum kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="t10" readonly></textarea></details></div>
+</div>
+<div id="setPozisyon" style="display:none">
+<div class="pb" id="zb1"><div class="ph"><div class="pt"><b>1 · Ayar</b></div><div class="pd">sabitler, gizli kod, Merkez bağlantısı, E-Tablo</div></div><div class="s" id="zi1"></div><button class="b2" onclick="copyPart(0)">📋 Ayar kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="z1" readonly></textarea></details></div>
+<div class="pb" id="zb2"><div class="ph"><div class="pt"><b>2 · Imza</b></div><div class="pd">Bitget HMAC imzası</div></div><div class="s" id="zi2"></div><button class="b2" onclick="copyPart(1)">📋 Imza kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="z2" readonly></textarea></details></div>
+<div class="pb" id="zb3"><div class="ph"><div class="pt"><b>3 · Kota</b></div><div class="pd">her isteği sayar, günlük kota durumu</div></div><div class="s" id="zi3"></div><button class="b2" onclick="copyPart(2)">📋 Kota kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="z3" readonly></textarea></details></div>
+<div class="pb" id="zb4"><div class="ph"><div class="pt"><b>4 · Borsa</b></div><div class="pd">bakiye, pozisyon, kaldıraç, kontrat, fiyat</div></div><div class="s" id="zi4"></div><button class="b2" onclick="copyPart(3)">📋 Borsa kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="z4" readonly></textarea></details></div>
+<div class="pb" id="zb5"><div class="ph"><div class="pt"><b>5 · Cikis</b></div><div class="pd">Çıkış Sistemi: iz süren stop, dosya çıkışı</div></div><div class="s" id="zi5"></div><button class="b2" onclick="copyPart(4)">📋 Cikis kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="z5" readonly></textarea></details></div>
+<div class="pb" id="zb6"><div class="ph"><div class="pt"><b>6 · Defter</b></div><div class="pd">gerçek işlem defteri ve her dakika açık işlem izleme</div></div><div class="s" id="zi6"></div><button class="b2" onclick="copyPart(5)">📋 Defter kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="z6" readonly></textarea></details></div>
+<div class="pb" id="zb7"><div class="ph"><div class="pt"><b>7 · Emir</b></div><div class="pd">gerçek emir açma, cooldown</div></div><div class="s" id="zi7"></div><button class="b2" onclick="copyPart(6)">📋 Emir kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="z7" readonly></textarea></details></div>
+<div class="pb" id="zb8"><div class="ph"><div class="pt"><b>8 · Koruma</b></div><div class="pd">acil durdurma, fonlama koruması, emir öncesi emniyetler, İzole Kayıp Koruması (gerçek pozisyonlar)</div></div><div class="s" id="zi8"></div><button class="b2" onclick="copyPart(7)">📋 Koruma kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="z8" readonly></textarea></details></div>
+<div class="pb" id="zb9"><div class="ph"><div class="pt"><b>9 · Komut</b></div><div class="pd">v85 gercek_pozisyon (salt okunur) · Merkez&#x27;den gelen emir ve ayarlar</div></div><div class="s" id="zi9"></div><button class="b2" onclick="copyPart(8)">📋 Komut kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="z9" readonly></textarea></details></div>
+<div class="pb" id="zb10"><div class="ph"><div class="pt"><b>10 · Tur</b></div><div class="pd">dakikalık izleme, 5 dk Merkez raporu, kurulum, test</div></div><div class="s" id="zi10"></div><button class="b2" onclick="copyPart(9)">📋 Tur kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="z10" readonly></textarea></details></div>
+<div class="pb" id="zb11"><div class="ph"><div class="pt"><b>11 · Surum</b></div><div class="pd">sürüm kimliği (kod v113, sözleşme B7) — EN ALTTA</div></div><div class="s" id="zi11"></div><button class="b2" onclick="copyPart(10)">📋 Surum kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="z11" readonly></textarea></details></div>
+</div>
+<div id="setAjans" style="display:none">
+<div class="pb" id="qb1"><div class="ph"><div class="pt"><b>ajans1</b></div><div class="pd">v97 uzun Telegram mesajı bölünür · v89 güvenli yazma · v1 ayarlar, depo, Telegram, haber çekme, çeviri</div></div><div class="s" id="qi1"></div><button class="b2" onclick="copyPart(0)">📋 ajans1 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="a1" readonly></textarea></details></div>
+<div class="pb" id="qb2"><div class="ph"><div class="pt"><b>ajans2</b></div><div class="pd">v97 bozuk cevap yayınlanmaz · v85 AI istemi telefonla eşitlendi (hitap kuralı) · v1 haber süzgeci, takvim yorumu (uygulamadan birebir)</div></div><div class="s" id="qi2"></div><button class="b2" onclick="copyPart(1)">📋 ajans2 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="a2" readonly></textarea></details></div>
+<div class="pb" id="qb3"><div class="ph"><div class="pt"><b>ajans3</b></div><div class="pd">v99 telefondaki yapay zekâ sırası (haber özeti) · v97 Groq kısa istem, yarım cevap denetimi · v85 takvime hz listesi (ABD Yüksek + anahtar kelimeli Orta) · v1 takvim, piyasa nabzı, AI (Gemini/Groq), AI özet üretimi</div></div><div class="s" id="qi3"></div><button class="b2" onclick="copyPart(2)">📋 ajans3 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="a3" readonly></textarea></details></div>
+<div class="pb" id="qb4"><div class="ph"><div class="pt"><b>ajans4</b></div><div class="pd">v97 iki tur üst üste çalışmaz · v89 haber turu ayrı kilitte · v88 5 dk tur + Veri Genel Yorum bağlantısı, ?action=yorum · v1 AI tetikleyici, telefon adresleri, kurulum, testler</div></div><div class="s" id="qi4"></div><button class="b2" onclick="copyPart(3)">📋 ajans4 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="a4" readonly></textarea></details></div>
+<div class="pb" id="qb5"><div class="ph"><div class="pt"><b>ajans5</b></div><div class="pd">v100 Veri Genel Yorum yapay zekâ sırası · v99 telefon ayarlarının tamamı ve yapay zekâ sırası · v97 haber ayarı ve Şimdi Özetle telefondan · v89 hata düzeltmeleri · v88 AI Veri Genel Yorum (bulutta yazar, Telegram’a gönderir)</div></div><div class="s" id="qi5"></div><button class="b2" onclick="copyPart(4)">📋 ajans5 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="a5" readonly></textarea></details></div>
+<div class="pb" id="qb6"><div class="ph"><div class="pt"><b>ajans6</b></div><div class="pd">v113 sürüm kimliği (sözleşme B7) · v101 sürüm kimliği · v97 sürüm kimliği (sözleşme B7) · v88 Sürüm kimliği (sözleşme B6) — EN ALTTA</div></div><div class="s" id="qi6"></div><button class="b2" onclick="copyPart(5)">📋 ajans6 kopyala</button><details class="mt"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5 M9 3l-2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t1">Metni göster</span><span class="t2">Metni gizle</span><svg class="ic cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><textarea id="a6" readonly></textarea></details></div>
+</div>
+</details>
+
+<details class="card"><summary>🕒 Parçaların son güncelleme tarihleri</summary><div class="s" id="sayfaSurum"></div><div class="s" id="stampTable"></div><div class="s" id="stampNot"></div></details>
+<details class="card"><summary>📂 Güncellenmiş parçayı dosyadan yükle</summary>
+ <div class="s">Güncellenmiş bir parça dosyan (parca8_….html, .gs veya .txt) varsa buradan seç: sayfadaki o parçanın yerine geçer. Parça numarası dosya adından (parca8…) tahmin edilir, tutmazsa aşağıdan seç. Sayfayı kapatınca bu değişiklik kalmaz; hemen kopyalayıp yapıştır.</div>
+ <select id="upN"></select>
+ <button class="b2" onclick="document.getElementById('fup').click()">📂 Dosya seç ve yükle</button>
+ <input type="file" id="fup" accept=".html,.htm,.gs,.js,.txt" style="display:none" onchange="upFile(this)">
+ <div class="s" id="upMsg"></div>
+</details>
+
+<details class="card" id="aEdit"><summary>⚙ Hesap bilgisini düzenle</summary>
+  <label for="iName">Hesap adı</label><input id="iName" oninput="accEdit()" autocomplete="off">
+  <label for="iMail">Gmail adresi</label><input id="iMail" type="email" oninput="accEdit()" autocomplete="off" autocapitalize="none">
+  <label for="iNote">Not (isteğe bağlı)</label><input id="iNote" oninput="accEdit()" autocomplete="off">
+  <label for="iSet">Kod seti</label><select id="iSet" onchange="accEdit()"><option value="beyin">Beyin (12 parça)</option><option value="ajans">Ajans (6 parça)</option><option value="merkez">Merkez (18 dosya)</option><option value="tarama">Tarama (9 dosya)</option><option value="pozisyon">Pozisyon (10 dosya)</option></select>
+  <label for="iUrl">Apps Script proje adresi ya da Komut Dosyası Kimliği (↗ Git düğmesi için)</label><input id="iUrl" oninput="accEdit()" autocomplete="off" autocapitalize="none" placeholder="https://script.google.com/home/projects/…/edit">
+  <div class="row"><button class="g" onclick="accAllOk()"><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>hepsini kopyalandı say</button><button class="g" onclick="accReset()">işaretleri sıfırla</button></div>
+  <div class="row"><button class="g" onclick="accDel()">Hesabı sil</button></div>
+  <div class="s">"Hepsini kopyalandı say": bu hesaptaki bütün parçaları şu anki sürümle yapıştırılmış kabul eder (hepsi yeşil olur). "İşaretleri sıfırla": hepsini kırmızı yapar.</div>
+</details>
+</div></div>
+<div id="gOv" role="dialog" aria-modal="true"><div class="ovb" id="gOvB"></div></div>
+<div id="gBar"></div>
+<div id="toast"></div>
+
+
+
+<script>
+var SETS_AJ_NAMES=["v97 uzun Telegram mesajı bölünür · v1 ayarlar, depo, Telegram, haber çekme, çeviri", "v109 Haber Özet istemine 5 yeni kural (sayı yönü, nabız bağlamı, söylenti, tarih, YÖN-ÖZET tutarlılığı) · v97 bozuk cevap yayınlanmaz · v85 AI istemi telefonla eşitlendi (hitap kuralı) · v2 haber süzgeci, takvim yorumu, AI yön etiketi (olumlu/olumsuz + etki)", "v98 takvim yedeği düzeltmesi · v97 Groq kısa istem, yarım cevap denetimi · v85 takvime hz listesi (ABD Yüksek + anahtar kelimeli Orta) · v2 takvim, piyasa nabzı, AI (Gemini/Groq), AI özet üretimi, Telegram başlığı", "v98 uyarı yeniden deneme, çift haber önlemi · v97 iki tur üst üste çalışmaz · v88 Veri Genel Yorum bağlantısı · v2 5 dk tur, AI tetikleyici, telefon adresleri, kurulum, testler; ?action=surum", "v109 Veri Genel Yorum: puan hareketi cümlesi açık, SAYI YÖNÜ kuralı · v97 haber ayarı ve Şimdi Özetle telefondan · v88 AI Veri Genel Yorum (bulutta)", "v113 sürüm kimliği (sözleşme B7) · v109 · v98 sürüm kimliği — EN ALTTA"];
+var PRE='p', PIID='pi', FILE='parca';
+var NAMES=["v57 çekirdek 1/3 (Properties: TD_LAST, MACRO_CACHE gruplandı) · v44 CMC", "v57 çekirdek 2/3 (doGet burada; LAST_LOG, COMBO, PREV gruplandı) · v44 CMC", "v57 çekirdek 3/3 (MACRO_CACHE, PREV_OI_SRC gruplandı) · v44 CMC", "v57 ek: Script Properties temizliği + kvGet_/kvSet_ grup yardımcıları · v44 CMC", "v57 BTC Öngörü Motoru (PREV_OI okuması gruba)", "v39 Alt Piyasa Öngörüsü", "v40 Arşiv — veri artık silinmez", "v88 doGet: ?action=yorum_veri eklendi; v84 ?action=istatistik; v82 ?action=surum (v56 Beyin Raporu + ?action=composite dahil) — Beyin'i YENİ SÜRÜM dağıt", "v42 Öngörü Raporu (Zamanlama testi)", "v42 Kaynak temizliği (Bybit/takvim)", "v45 CoinMarketCap birinci kaynak (CMC_KEY + yedek CMC_KEY_BACKUP) + CoinGecko yedek · v43 düzeltmeleri", "v45 Squeeze + borsa teyidi (GAS)", "v113 sürüm kimliği (sözleşme B7) — EN ALTTA"], N=13, cur=0;
+var BEYIN_NAMES=NAMES.slice();
+var SETDEF={
+ beyin:{file:'parca',pre:'p',pi:'pi',bpre:'pb',box:'setBeyin',kur:'beyinKurulum',kind:'num',n:13,names:BEYIN_NAMES,label:'Beyin',aciklama:'Beyin (parca1…parca13)',baslik:'Gıcır Beyin GAS — 13 parça, tek sayfa (v89)',sira:'parca1 … parca13',son:'parca13 en altta.'},
+ ajans:{file:'ajans',pre:'a',pi:'qi',bpre:'qb',box:'setAjans',kur:'ajansKurulum',kind:'num',n:6,names:SETS_AJ_NAMES,label:'Ajans',aciklama:'Ajans (ajans1…ajans6)',baslik:'Gıcır Ajans GAS — 6 parça (v97)',sira:'ajans1 … ajans6',son:'ajans6 en altta.'},
+ merkez:{file:'merkez',pre:'m',pi:'mi',bpre:'mb',box:'setMerkez',kur:'merkezKartKurulum',kind:'ad',n:19,fnames:["Ayar", "Adres", "Depo", "Kota", "Tetikleyici", "Toplama", "Cikis", "Karar", "Filtre", "Siparis", "Kasa", "Yorum", "Kombinasyon", "Cumle", "Piyasa", "Skor", "Telegram", "Tur", "Surum"],names:["v57 sabitler, AYAR DEPOSU (Ayarlar sayfası + DURUM), gizli kod, propsRapor", "v85 ?action=gercek_pozisyon (Pozisyon hesabına köprü, salt okunur) · v82 telefon ve diğer hesapların konuştuğu web adresi (import: ayar→E-Tablo; ?action=surum)", "E-Tablo, kod stratejileri, önbellek", "v57 her isteği sayar, günlük kota (tek KOTA özelliği; telefondaki Kota penceresi)", "tur sıklığı (1/5/10/15/30 dk), durdur ve başlat", "v82 Tarama sonuçlarını birleştirir (Tarama sürüm kimliğini saklar), RVOL ile ilk 25 adayı seçer, Bitget fiyat haritası", "sanal işlemlerin iz süren stopu; isteğe bağlı dosya çıkışı / yarış (varsayılan kapalı)", "fırsat bildirimi, sanal işlem (önerilen kaldıraç), gerçek emir kararı (kim yetkili burada çözülür); v57: ayar okunamazsa Pozisyon'a emir gitmez", "Piyasa Filtresi: telefondaki 6 kural (Kompozit, Öngörü, Alt/Rotasyon, Birleşik, Baskı, Veri saati); Beyin + takvim verisiyle robot ve siparişleri süzer", "bekleyen siparişler: telefonun yedeğiyle birleştirme, tetikleme, giriş teyidi, onay akışı, Telegram", "sanal kasa, simülasyon, iz süren stop, telefon biçiminde mesajlar", "FAZ 2 (şimdilik boş)", "FAZ 2 (şimdilik boş)", "FAZ 2 (şimdilik boş)", "FAZ 2 (şimdilik boş)", "FAZ 2 (şimdilik boş)", "Telegram gönderimi, telefonla aynı mesaj biçimi (anahtarlar yalnız burada)", "her dakika turu, kurulum, test", "v82 sürüm kimliği (kod v113, sözleşme B7) — EN ALTTA"],label:'Merkez',aciklama:'Merkez (19 dosya)',baslik:"Gıcır Merkez GAS — 19 dosya (v85)",sira:"Ayar → Adres → Depo → Kota → Tetikleyici → Toplama → Cikis → Karar → Filtre → Siparis → Kasa → Yorum → Kombinasyon → Cumle → Piyasa → Skor → Telegram → Tur → Surum",son:"Surum en altta."},
+ tarama:{file:'tarama',pre:'t',pi:'ti',bpre:'tb',box:'setTarama',kur:'taramaKartKurulum',kind:'ad',n:10,fnames:["Ayar", "Depo", "Kota", "Borsa", "Gosterge", "Cikis", "Strateji", "Havuz", "Tur", "Surum"],names:["sabitler, Merkez bağlantısı, ayar paketi", "önbellek (büyük metin, coin sonuçları)", "v57 her isteği sayar, günlük kota (tek KOTA özelliği)", "Bitget coin listesi ve mum verisi", "RSI, EMA, SMA, ATR (Wilder)", "Çıkış Sistemi (telefon v297 ile aynı): TP/SL, mod × yöntem, önerilen kaldıraç/bakiye", "stratejiler, kod stratejileri, birleşik sinyal", "60 coin havuzu, RVOL, sonuç üretimi", "v82 dakikalık tur, ayar değişince yeniden hesap, bayat mum koruması, kurulum, test; rapora sürüm kimliği", "v82 sürüm kimliği (kod v113, sözleşme B7) — EN ALTTA"],label:'Tarama',aciklama:'Tarama (10 dosya)',baslik:"Gıcır Tarama GAS — 10 dosya (v85)",sira:"Ayar → Depo → Kota → Borsa → Gosterge → Cikis → Strateji → Havuz → Tur → Surum",son:"Surum en altta."},
+ pozisyon:{file:'pozisyon',pre:'z',pi:'zi',bpre:'zb',box:'setPozisyon',kur:'pozisyonKartKurulum',kind:'ad',n:11,fnames:["Ayar", "Imza", "Kota", "Borsa", "Cikis", "Defter", "Emir", "Koruma", "Komut", "Tur", "Surum"],names:["v57 sabitler, gizli kod, Merkez bağlantısı, AYAR/DURUM JSON deposu, propsRapor", "Bitget HMAC imzası", "v57 her isteği sayar, günlük kota (tek KOTA özelliği)", "bakiye, pozisyon listesi, kaldıraç, kontrat, TP/SL güncelleme, kapanış geçmişi", "açık gerçek işlemin iz süren stopu, kapanış tespiti ve telefonla aynı kapanış mesajı; isteğe bağlı dosya çıkışı", "gerçek işlem defteri (isteğe bağlı E-Tablo)", "gerçek emir (Market/Limit/Hibrit), 15 dk cooldown, açılış mesajı", "acil durdurma, fonlama koruması, emir öncesi emniyetler", "v85 ?action=gercek_pozisyon (Bitget pozisyon + emir + TP/SL planı, salt okunur) · v57 Merkez'den gelen emir ve ayarlar (tek yazmalı AYAR)", "v82 dakikalık izleme, 5 dk Merkez raporu (sürüm kimliği dahil), kurulum, test (sembol kaydı budama)", "v82 sürüm kimliği (kod v113, sözleşme B7) — EN ALTTA"],label:'Pozisyon',aciklama:'Pozisyon (11 dosya)',baslik:"Gıcır Pozisyon GAS — 11 dosya (v85)",sira:"Ayar → Imza → Kota → Borsa → Cikis → Defter → Emir → Koruma → Komut → Tur → Surum",son:"Surum en altta."}
+};
+var U_DEF={};
+var U_DEF_AD={};
+/* ---- Parça güncelleme tarihleri ----
+   Saati yazan kayıtlar kesindir; yalnız tarih yazanlar devir notundan alındı (saat kayıtlı değil).
+   Sayfada "Dosya seç ve yükle" ile değişen parçaya o anki tarih-saat kendiliğinden yazılır.
+   Yeni sürüm dosyasında bu tablo güncellenir. */
+var SAYFA_SURUM='gicir_gas_tum_parcalar_v113.html · sayfa düzeltmesi 17.12.2026 23:06 · bulut sözleşmesi B7, kod v113 (GAS parça metinleri değişmedi)';
+var STAMP_DEF={parca:['28.10.2026', '09.12.2026 17:30', '28.10.2026', '28.10.2026', '27.10.2026', '06.10.2026', '14.10.2026', '13.12.2026 20:15', '14.10.2026', '05.12.2026 12:30', '09.12.2026 17:30', '05.12.2026 12:30', '14.12.2026 12:30'],ajans:['15.12.2026 08:05', '16.12.2026 14:04', '15.12.2026 09:30', '15.12.2026 09:30', '16.12.2026 14:04', '16.12.2026 14:04'],merkez:['02.12.2026 11:11', '12.12.2026 22:30', "22.10.2026 23:21", '27.10.2026', "22.10.2026 23:21", '06.12.2026 14:30', "22.10.2026 23:21", '02.12.2026 11:11', "23.10.2026 07:21", '02.12.2026 12:35', '04.12.2026 13:58', "22.10.2026 23:21", "22.10.2026 23:21", "22.10.2026 23:21", "22.10.2026 23:21", "22.10.2026 23:21", '02.12.2026 12:39', '31.10.2026 15:20', '14.12.2026 12:30'],tarama:['05.12.2026 11:41', '05.12.2026 11:41', '27.10.2026', '05.12.2026 12:30', "22.10.2026 23:21", "22.10.2026 23:21", '02.12.2026 12:02', '05.12.2026 11:41', '06.12.2026 14:30', '14.12.2026 12:30'],pozisyon:['02.12.2026 11:11', "22.10.2026 23:21", '27.10.2026', "22.10.2026 23:21", '02.12.2026 12:35', "22.10.2026 23:21", '02.12.2026 12:35', '31.10.2026 15:20', '12.12.2026 22:30', '06.12.2026 14:30', '14.12.2026 12:30']};
+/* Kopyalama durumu (v70):
+   yeşil = parça son kopyalanan haliyle aynı, kırmızı = parça güncellendi / hiç kopyalanmadı.
+   Kopyalanan sürümün parmak izi hesap başına tarayıcıda (gx_acc_v1 içinde a.c) tutulur.
+   Hiç kayıt yoksa: tarihi KURULU_SINIR'dan eski ya da eşit parçalar "güncel" sayılır, daha yenileri kırmızı olur. */
+var KURULU_SINIR='03.12.2026 10:40';
+var KOPYA_DEF='03.12.2026 10:40';
+var TK='<svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+/* kayıt deposu: tarayıcı saklayamıyorsa (ör. content:// adresi) bellekte tutar ve uyarı gösterir */
+var MEM={}, STORE_OK=true;
+try{ localStorage.setItem('gx_probe','1'); localStorage.removeItem('gx_probe'); }catch(e){ STORE_OK=false; }
+function lsGet(k){ if(STORE_OK){ try{ return localStorage.getItem("sh_"+k); }catch(e){ STORE_OK=false; } } return Object.prototype.hasOwnProperty.call(MEM,k)?MEM[k]:null; }
+function lsSet(k,v){ MEM[k]=v; if(STORE_OK){ try{ localStorage.setItem("sh_"+k,v); }catch(e){ STORE_OK=false; } } }
+var ACC=null, ai=0, openI=-1;
+try{ var sj=JSON.parse(lsGet('gx_acc_v1')||'null'); if(sj&&sj.l&&sj.l.length){ ACC=sj.l; ai=Math.min(Math.max(sj.i||0,0),ACC.length-1); } }catch(e){}
+if(!ACC){ ACC=[{n:'Hesap 1',e:'h1@gizli',t:'Kompozit, öngörü, sıkışma',s:'beyin'},{n:'Hesap 2',e:'h2@gizli',t:'Ajans',s:'ajans'}]; ai=0; }
+ACC.forEach(function(a){ if(a.s===undefined) a.s=/ajans/i.test(a.t||'')?'ajans':'beyin'; if(!a.d||typeof a.d!=='object') a.d={}; if(!a.c||typeof a.c!=='object') a.c={}; if(!a.ct||typeof a.ct!=='object') a.ct={}; if(typeof a.u!=='string') a.u=''; });
+/* Kayıtlı eski liste Ajans / Beyin içermese bile her açılışta eklenir */
+if(!ACC.some(function(a){ return a.s==='ajans'; })) ACC.push({n:'Hesap 2',e:'h2@gizli',t:'Ajans',s:'ajans',d:{},c:{},u:''});
+if(!ACC.some(function(a){ return a.s==='beyin'; })) ACC.push({n:'Hesap 1',e:'h1@gizli',t:'Kompozit, öngörü, sıkışma',s:'beyin',d:{},c:{},u:''});
+[['h3@gizli','Hesap 3','Merkez: tüm hesapların toplandığı karar merkezi','merkez'],['h4@gizli','Hesap 4','Tarama-1: hacme göre çift sıralı 30 coin','tarama'],['h5@gizli','Hesap 5','Tarama-2: hacme göre tek sıralı 30 coin','tarama'],['h6@gizli','Hesap 6','Pozisyon: Bitget emir, pozisyon, koruma','pozisyon']].forEach(function(x){ if(!ACC.some(function(a){ return (a.e||'').toLowerCase()===x[0]; })) ACC.push({n:x[1],e:x[0],t:x[2],k:'',s:x[3],d:{}}); });
+ACC.forEach(function(a){ if(!a.d||typeof a.d!=='object') a.d={}; if(!a.c||typeof a.c!=='object') a.c={}; if(!a.ct||typeof a.ct!=='object') a.ct={}; if(typeof a.u!=='string') a.u=''; });
+ACC.forEach(function(a){ if(!a.u) a.u=U_DEF[(a.e||'').toLowerCase()]||U_DEF_AD[a.n||'']||''; });
+/* Apps Script projesini doğrudan açan adres. a.u = editör adresi ya da Komut Dosyası Kimliği; boşsa o hesabın proje listesi (authuser=Gmail ile doğru hesapta açılır). */
+function accGitUrl_(a){
+  var u=(a.u||'').trim(), e=(a.e||'').trim(), url;
+  if(/^https?:\/\//i.test(u)) url=u;
+  else if(/^[A-Za-z0-9_-]{25,}$/.test(u)) url='https://script.google.com/home/projects/'+u+'/edit';
+  else url='https://script.google.com/home';
+  if(e && !/[?&]authuser=/.test(url)) url+=(url.indexOf('?')<0?'?':'&')+'authuser='+encodeURIComponent(e);
+  return url;
+}
+function setOf(a){ return SETDEF[a.s]||SETDEF.beyin; }
+function accLabel(a){ var m=/Tarama-(\d)/.exec(a.t||''); return (a.s==='tarama'&&m)?('Tarama-'+m[1]):setOf(a).label; }
+function partName(a,k){ var d=setOf(a); return d.kind==='num'?d.file+(k+1):d.fnames[k]; }
+function SD(){ return setOf(ACC[ai]); }
+function FN(i){ return partName(ACC[ai],i); }
+function ta(i){ return $(PRE+(i+1)); }
+function nlines(i){ return ta(i).value.replace(/\n+$/,'').split('\n').length; }
+function save(){ lsSet('gx_acc_v1',JSON.stringify({i:ai,l:ACC})); }
+/* ---- tarih damgaları ---- */
+function nowStamp(){ var p={};
+  try{ new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){ p[x.type]=x.value; }); }
+  catch(e){ var d=new Date(),z=function(n){ return String(n).padStart(2,'0'); }; p={day:z(d.getDate()),month:z(d.getMonth()+1),year:d.getFullYear(),hour:z(d.getHours()),minute:z(d.getMinutes())}; }
+  if(p.hour==='24') p.hour='00';
+  return p.day+'.'+p.month+'.'+p.year+' '+p.hour+':'+p.minute; }
+function stampLoad(){ try{ return JSON.parse(lsGet('gx_stamp_v1')||'{}')||{}; }catch(e){ return {}; } }
+function stampNum(v){ var m=/^(\d\d)\.(\d\d)\.(\d{4})(?: (\d\d):(\d\d))?$/.exec(v||''); return m?Number(m[3]+m[2]+m[1]+(m[4]||'00')+(m[5]||'00')):0; }
+function stampOfS(file,i){ var o=stampLoad(), a=(o[file]&&o[file][i])||'', b=(STAMP_DEF[file]||[])[i]||''; return stampNum(a)>=stampNum(b)?(a||b):b; }
+function stampOf(i){ return stampOfS(FILE,i); }
+function setStamp(i){ var o=stampLoad(); o[FILE]=o[FILE]||{}; o[FILE][i]=nowStamp(); lsSet('gx_stamp_v1',JSON.stringify(o)); }
+function stampText(i){ var v=stampOf(i); if(!v) return 'kayıtlı değil'; return v.length>10?v:(v+' · saat kayıtlı değil'); }
+/* ---- kopyalama durumu ---- */
+var HC={};
+function tok(id){ if(HC[id]!==undefined) return HC[id]; var el=$(id), v=el?el.value:'', h=2166136261, i; for(i=0;i<v.length;i++){ h^=v.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return (HC[id]=h.toString(36)+'.'+v.length); }
+function taId(a,k){ return setOf(a).pre+(k+1); }
+/* 'ok' = bu sürümü kopyaladın · 'base' = kayıt yok, tarihi eski (güncel sayılır) · 'old' = kopyaladıktan sonra güncellendi · 'new' = hiç kopyalanmadı */
+/* Bu sürümde YÜKLE ile işaretli parçalar (sıra 0'dan): kayıt yoksa asla "kurulu sayılmaz", kırmızı çıkar */
+var YUKLE_DEF={parca:[10,12],merkez:[1,3,17,18],tarama:[0,2,8,9],pozisyon:[0,2,9,10],ajans:[0,3,4,5]};
+function yukleIsli(a,k){ var l=YUKLE_DEF[setOf(a).file]||[]; return l.indexOf(k)>=0; }
+function st(a,k){ var r=a.c[k], t=tok(taId(a,k)); if(r!==undefined) return r===t?'ok':(r==='-'?'new':'old'); if(yukleIsli(a,k)) return 'new'; return stampNum(stampOfS(setOf(a).file,k))<=stampNum(KURULU_SINIR)?'base':'new'; }
+function isOk(s){ return s==='ok'||s==='base'; }
+function staleList(a){ var o=[],n=setOf(a).n,k; for(k=0;k<n;k++){ if(!isOk(st(a,k))) o.push(k); } return o; }
+function ctOf(a){ return a.ct||(a.ct={}); }
+function copyStamp(a,k){ return (a.ct&&a.ct[k])||'saati kayıtlı değil'; }
+function markCopied(i){ var a=ACC[ai]; a.c[i]=tok(taId(a,i)); ctOf(a)[i]=nowStamp(); save(); }
+/* eski sürümdeki ✔ işaretleri (a.d) bu sürümün durum kaydına çevrilir */
+ACC.forEach(function(a){ var n=setOf(a).n,k; for(k=0;k<n;k++){ if(a.d[k]===true&&a.c[k]===undefined) a.c[k]=tok(taId(a,k)); } });
+function firstTodo(){ var l=staleList(ACC[ai]); return l.length?l[0]:0; }
+/* ---- hesap satırları ---- */
+function rowInfo(a){ var l=staleList(a), n=setOf(a).n, t;
+  if(!l.length){ var bc=0,q; for(q=0;q<n;q++){ if(st(a,q)==='base') bc++; } t=TK+n+'/'+n+(bc?' parça güncel · '+bc+' tanesi önceden kurulu sayıldı':' parça kopyalandı'); }
+  else { var nm=l.slice(0,4).map(function(k){ return partName(a,k); }).join(', ')+(l.length>4?' …':''); t=esc(l.length+' parça güncellenmeli · '+nm); }
+  if(gPendList(a).length) t+=' · ⏳ dağıtım bekliyor';
+  return {red:l.length>0,text:t}; }
+function updRow(k){ var a=ACC[k]; if(!a||!$('ad'+k)) return; var r=rowInfo(a);
+  var arEl=$('ar'+k); if(arEl) arEl.setAttribute('data-st', r.red?'r':'g');   /* v86: üst çizgideki okun rengi */
+  $('ad'+k).className='ad '+(r.red?'red':'grn');
+  $('am'+k).innerHTML=esc(a.e||'Gmail yazılmadı')+' <span class="al">('+esc(accLabel(a))+')</span>';
+  var as=$('as'+k); as.className='as '+(r.red?'r':'g'); as.innerHTML=r.text;
+  $('ag'+k).href=accGitUrl_(a); }
+function renderList(){
+  var panel=$('accPanel'), h='', k; $('hold').appendChild(panel);
+  for(k=0;k<ACC.length;k++){ h+='<div class="ar'+(openI===k?' open':'')+'" id="ar'+k+'"><span class="gk" onclick="toggleAcc('+k+')" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span><div class="arh" onclick="toggleAcc('+k+')"><span class="ad" id="ad'+k+'"></span><div class="at"><div class="am" id="am'+k+'"></div><div class="as" id="as'+k+'"></div></div><a class="gitb" id="ag'+k+'" href="#" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9 M9.5 3H13v3.5 M13 3L7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Git</a></div><div class="arb" id="arb'+k+'"></div></div>'; }
+  $('accList').innerHTML=h;
+  for(k=0;k<ACC.length;k++) updRow(k);
+  if(openI>=0&&$('arb'+openI)) $('arb'+openI).appendChild(panel);
+}
+function toggleAcc(k){
+  if(k<0||k>=ACC.length) return;
+  if(openI===k){ openI=-1; save(); renderList(); return; }
+  ai=k; openI=k; save(); fillAcc(); paketUygula(); cur=firstTodo(); renderList(); render();
+  var r=$('ar'+k).getBoundingClientRect(); window.scrollTo({top:r.top+window.pageYOffset-8,behavior:'smooth'});
+}
+/* ---- hesap bilgisi ---- */
+function fillAcc(){ var a=ACC[ai]; $('iName').value=a.n||''; $('iMail').value=a.e||''; $('iNote').value=a.t||''; $('iSet').value=a.s||'beyin'; $('iUrl').value=a.u||''; }
+function accEdit(){ var a=ACC[ai]; a.n=$('iName').value.trim(); a.e=$('iMail').value.trim(); a.t=$('iNote').value.trim(); a.u=$('iUrl').value.trim(); var ys=$('iSet').value, ch=(a.s!==ys); a.s=ys; save(); if(ch){ paketUygula(); cur=firstTodo(); render(); } else updRow(ai); }
+function accAdd(){ ACC.push({n:'Hesap '+(ACC.length+1),e:'',t:'',u:'',s:'beyin',d:{},c:{}}); ai=ACC.length-1; openI=ai; save(); fillAcc(); $('aEdit').open=true; paketUygula(); cur=firstTodo(); renderList(); render(); $('iMail').focus(); }
+function accAllOk(){ if(!confirm('Bu hesaptaki bütün parçalar şu anki sürümle Apps Script\'e yapıştırıldı olarak işaretlensin mi?')) return; var a=ACC[ai],k; for(k=0;k<setOf(a).n;k++){ a.c[k]=tok(taId(a,k)); ctOf(a)[k]=nowStamp(); } save(); cur=0; render(); }
+function accReset(){ if(!confirm('Bu hesabın bütün parçaları kırmızı (kopyalanmadı) yapılsın mı?')) return; var a=ACC[ai],k; for(k=0;k<setOf(a).n;k++){ a.c[k]='-'; delete ctOf(a)[k]; } save(); cur=0; render(); }
+function accDel(){ var ayniSet=ACC.filter(function(x){ return x.s===ACC[ai].s; }).length; if(ACC.length<2||ayniSet<2){ alert('Bu kod setinin son hesabı silinemez.'); return; } if(!confirm('"'+(ACC[ai].e||ACC[ai].n||'Hesap')+'" silinsin mi?')) return; ACC.splice(ai,1); ai=0; openI=-1; save(); fillAcc(); paketUygula(); cur=firstTodo(); renderList(); render(); }
+/* ---- seçili hesabın kod setini göster ---- */
+function paketUygula(){
+  var key=SETDEF[ACC[ai].s]?ACC[ai].s:'beyin', d=SETDEF[key];
+  N=d.n; NAMES=d.names; PRE=d.pre; PIID=d.pi; FILE=d.file;
+  Object.keys(SETDEF).forEach(function(k){ var e=$(SETDEF[k].box); if(e) e.style.display=(k===key)?'':'none'; var g=$(SETDEF[k].kur); if(g) g.style.display=(k===key)?'':'none'; });
+  $('baslik').textContent=d.baslik; $('sira').textContent=d.sira; $('sonuncu').textContent=d.son;
+  var h1=$('ajHesap'); if(h1) h1.textContent=ACC[ai].e||'Ajans hesabı';
+  var tn=/Tarama-2/.test(ACC[ai].t||'')?'2':'1'; ['trNo','trNo2'].forEach(function(id){ var x=$(id); if(x) x.textContent=tn; });
+  var nt=ACC[ai].t||''; $('aInfo').textContent=(nt.toLowerCase()===accLabel(ACC[ai]).toLowerCase())?'':nt;
+  var u=$('upN'),h='',k2; for(k2=0;k2<N;k2++) h+='<option value="'+k2+'">'+FN(k2)+' — '+NAMES[k2]+'</option>'; u.innerHTML=h; u.value='0';
+}
+function info(i){ var v=ta(i).value, last=v.trim().split('\n').pop();
+  return v.length+' karakter · '+nlines(i)+' satır · son satır: '+last.slice(0,40); }
+function stateWords(s){ return s==='ok'?'kopyalandı':(s==='base'?'önceden kurulu sayıldı':(s==='old'?'güncellendi':'kopyalanmadı')); }
+/* durum renkleri: dairelerde, kutularda, düğmelerde ve hesap satırında */
+function stampRender(){
+  var h='', pre=SD().bpre, a=ACC[ai], k;
+  for(k=0;k<N;k++){
+    var s=st(a,k), ok=isOk(s), ver=(s==='ok'), bs=(s==='base'), el=$(PIID+(k+1));
+    if(el) el.innerHTML=esc(ta(k).value.length+' karakter · '+nlines(k)+' satır')+' · <span class="stamp">🕒 '+esc(stampText(k))+'</span>';
+    var box=$(pre+(k+1)); if(box){
+      box.className='pb '+(ver?'okb':(bs?'baseb':'badb'));
+      var ph=box.querySelector('.ph'); if(ph){ var pl=ph.querySelector('.pill'); if(!pl){ pl=document.createElement('span'); var pt=ph.querySelector('.pt')||ph; pt.insertBefore(pl,pt.firstChild); } pl.className='pill '+(ver?'g':(bs?'b':'r')); pl.innerHTML=(ver?TK:(bs?'○ ':'● '))+stateWords(s);
+        var ptx=ph.querySelector('.pt')||ph, yk=ptx.querySelector('.yk');
+        if(!ok){ if(!yk){ yk=document.createElement('span'); yk.className='yk'; yk.textContent='YÜKLE'; ptx.appendChild(yk); } } else if(yk){ yk.parentNode.removeChild(yk); } }
+      var btn=box.querySelector('.b2'); if(btn){ btn.className='b2 '+(ver?'grn':(bs?'':'red'));
+        btn.innerHTML=(ver?TK+'Kopyalandı':'📋 Kopyala');
+        var ks=box.querySelector('.ks'); if(!ks){ ks=document.createElement('div'); ks.className='ks'; box.insertBefore(ks,btn.nextSibling); }
+        ks.textContent=ver?('kopya: '+copyStamp(a,k)):''; ks.style.display=ver?'':'none'; } }
+    h+='<div><b>'+FN(k)+'</b> — '+esc(NAMES[k])+': <span class="stamp">'+esc(stampText(k))+'</span></div>';
+  }
+  $('stampTable').innerHTML=h;
+  $('stampNot').textContent='Saati yazan kayıtlar kesin; yalnız tarih yazanlar devir notundan alındı. Bu sayfada dosyadan yüklediğin parçaya o anki tarih-saat otomatik yazılır.';
+  $('sayfaSurum').textContent='Sayfa: '+SAYFA_SURUM;
+}
+/* sihirbaz daireleri, çip, kopyala düğmesi, kutular ve hesap satırı (mesajı silmez) */
+function refresh(){
+  var a=ACC[ai], i=cur, s=st(a,i), ok=isOk(s), d='', k;
+  for(k=0;k<N;k++){ var sk=st(a,k); d+='<div class="dot '+(sk==='ok'?'ok':(sk==='base'?'base':'bad'))+(k===i?' cur':'')+'" role="button" title="'+esc(FN(k)+' — '+stateWords(sk))+'" onclick="go('+k+')">'+(k+1)+'</div>'; }
+  $('dots').innerHTML=d;
+  var c=$('wChip'); c.className='chip '+(s==='ok'?'g':(s==='base'?'b':'r'));
+  c.innerHTML=(s==='ok')?(TK+'Bu parça kopyalandı · '+esc(copyStamp(a,i))):(s==='base'?'○ Bu parça önceden kurulu sayıldı — bu sayfadan kopyalanmadı':(s==='old'?'● Bu parça güncellendi — yeniden kopyala, YÜKLE':'● Bu parça henüz kopyalanmadı — kopyala, YÜKLE'));
+  var b=$('bCopy'); b.className=(s==='ok')?'grn':(s==='base'?'':'red'); b.innerHTML=(s==='ok')?TK+'Kopyalandı — tekrar kopyala':'📋 Bu parçayı kopyala';
+  stampRender(); updRow(ai);
+  var sl=staleList(a).length, nb=0, q2; for(q2=0;q2<N;q2++){ if(st(a,q2)==='base') nb++; } $('listSum').textContent='📋 Tüm parçalar ('+N+')'+(sl?' · '+sl+' güncellenmeli':(nb?' · hepsi güncel ('+nb+' tanesi önceden kurulu sayıldı)':' · hepsi kopyalandı'));
+  var du=$('depoUyari'); if(du) du.style.display=STORE_OK?'none':'';
+  gUI();
+}
+function render(){
+  var i=cur;
+  $('wTitle').textContent='Adım '+(i+1)+' / '+N;
+  $('wName').innerHTML='<b>'+FN(i)+'</b> — '+esc(NAMES[i]);
+  $('wFile').textContent=FN(i);
+  $('wLines').textContent=nlines(i);
+  $('wInfo').textContent=info(i)+' · 🕒 '+stampText(i);
+  $('wMsg').textContent='';
+  refresh();
+}
+function toWiz(){ var r=$('wiz').getBoundingClientRect(); window.scrollTo({top:r.top+window.pageYOffset-8,behavior:'smooth'}); }
+function go(i){ if(i<0||i>=N) return; cur=i; render(); toWiz(); }
+function toast(t){ var e=$('toast'); e.innerHTML=t; e.style.opacity='1'; clearTimeout(toast.h); toast.h=setTimeout(function(){ e.style.opacity='0'; },1800); }
+function copyPart(i){
+  var t=ta(i), ok=false, dt=t.closest('details'), acikti=dt&&dt.open; if(dt) dt.open=true;
+  try{ t.focus({preventScroll:true}); }catch(e){ t.focus(); } t.select(); t.setSelectionRange(0,t.value.length);
+  try{ ok=document.execCommand('copy'); }catch(e){}
+  if(dt&&!acikti) dt.open=false;
+  function fin(good){
+    if(good){ markCopied(i); refresh(); toast(TK+esc(FN(i))+' kopyalandı'); if(i===cur) $('wMsg').innerHTML='<span class="ok">'+TK+FN(i)+' kopyalandı — şimdi Apps Script\'e yapıştır</span>'; }
+    else { toast('✗ '+esc(FN(i))+' kopyalanamadı'); if(i===cur) $('wMsg').textContent='kopyalanamadı: aşağıdaki metin kutusuna uzun basıp "Tümünü seç → Kopyala" yap'; }
+  }
+  if(!ok&&navigator.clipboard){ navigator.clipboard.writeText(t.value).then(function(){fin(true);},function(){fin(false);}); return; }
+  fin(ok);
+}
+function doneNext(){
+  markCopied(cur); var a=ACC[ai], nx=-1, q; for(q=1;q<N;q++){ var kk=(cur+q)%N; if(!isOk(st(a,kk))){ nx=kk; break; } }
+  if(nx<0&&cur<N-1) nx=cur+1; if(nx>=0) cur=nx; render(); toWiz();
+  if(staleList(ACC[ai]).length===0){ $('wMsg').innerHTML='<span class="ok">'+TK+'Tüm parçalar kopyalandı — yukarıdaki "'+(ACC[ai].s==='ajans'?'Ajans kurulum adımları':'Kurulum')+'" bölümüne geç</span>'; }
+}
+function dl(i){ try{ var b=new Blob([ta(i).value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=FN(i)+'.gs'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500); }catch(e){ alert('indirilemedi'); } }
+function dec(s){ var d=document.createElement('textarea'); d.innerHTML=s; return d.value; }
+function upFile(inp){
+  var f=inp.files&&inp.files[0]; if(!f) return; var msg=$('upMsg');
+  var r=new FileReader();
+  r.onload=function(){
+    var raw=String(r.result||''), code=raw, m=/<textarea[^>]*id="[a-z]\d*"[^>]*>([\s\S]*?)<\/textarea>/.exec(raw);
+    if(m){ code=dec(m[1]).replace(/^\r?\n/,''); }
+    else if(/<html/i.test(raw)){ msg.textContent='Bu HTML içinde parça metin kutusu bulunamadı.'; return; }
+    var idx=parseInt($('upN').value,10);
+    if(SD().kind==='num'){ var nm=new RegExp(FILE+'(\\d+)','i').exec(f.name); if(nm){ var k=parseInt(nm[1],10)-1; if(k>=0&&k<N) idx=k; } }
+    else { var bn=f.name.replace(/\.(gs|js|txt|html)$/i,'').toLowerCase(); for(var q=0;q<N;q++){ if(SD().fnames[q].toLowerCase()===bn){ idx=q; break; } } }
+    if(!code.trim()){ msg.textContent='Dosya boş görünüyor.'; return; }
+    if(!confirm(FN(idx)+' değiştirilsin mi?\neski: '+ta(idx).value.length+' karakter → yeni: '+code.length+' karakter')){ msg.textContent='Vazgeçildi.'; return; }
+    ta(idx).value=code; delete HC[PRE+(idx+1)]; setStamp(idx); save(); cur=idx; render();
+    msg.innerHTML='<span class="ok">'+TK+FN(idx)+' güncellendi ('+code.length+' karakter, '+nlines(idx)+' satır). Şimdi yukarıdan kopyalayıp Apps Script\'e yapıştır.</span>';
+  };
+  r.readAsText(f,'utf-8'); inp.value='';
+}
+/* ---- Apps Script'e gönder (17.12.2026, sayfa eki; GAS parça metinleri değişmedi) ---- */
+var GAPI="https://script.googleapis.com/v1/projects/", GSCOPE="https://www.googleapis.com/auth/script.projects https://www.googleapis.com/auth/script.deployments", GTOK={}, GBAK={}, GBUSY=false;
+function gO(a,n){ return a[n]||(a[n]={}); }
+function gId(a){ var u=(a.u||"").trim(), m=/\/projects\/([A-Za-z0-9_-]{25,})/.exec(u); if(m) return m[1]; return /^[A-Za-z0-9_-]{25,}$/.test(u)?u:""; }
+function gKey(a){ return "hub"; } /* tek ana hesap anahtarı */
+function gTok(a){ var o=GTOK[gKey(a)]; return (o&&o.exp>Date.now()+30000)?o.t:""; }
+function gSetTok(a,t,s){ GTOK[gKey(a)]={t:t,exp:Date.now()+(s||3300)*1000}; }
+function gBusy(b){ GBUSY=b; var l=document.querySelectorAll("#bulutKart button,#gSendCur"),i; for(i=0;i<l.length;i++) l[i].disabled=b; }
+function gFetch(a,m,p,b){
+  var t=gTok(a); if(!t) return Promise.reject(new Error("Google bağlantısı yok ya da süresi doldu. Aşağıdan Bağlantıyı yenile."));
+  var o={method:m,headers:{"Authorization":"Bearer "+t}}; if(b){ o.headers["Content-Type"]="application/json"; o.body=JSON.stringify(b); }
+  return fetch(p,o).then(function(r){ return r.text().then(function(x){ var j=null; try{ j=JSON.parse(x); }catch(e){}
+    if(!r.ok){ if(r.status===401) delete GTOK[gKey(a)]; throw new Error("HTTP "+r.status+": "+((j&&j.error&&j.error.message)||x.slice(0,200)||"hata")); }
+    return j||{}; }); }, function(){ throw new Error("Google'a ulaşılamadı (internet ya da bu adresten istek engeli)."); });
+}
+function gPendList(a){ var gs=gO(a,"gs"), dd=gO(a,"dd"), o=[], n=setOf(a).n, k; for(k=0;k<n;k++){ if(gs[k]!==undefined&&gs[k]===tok(taId(a,k))&&dd[k]!==gs[k]) o.push(k); } return o; }
+function gPre(a){ var id=gId(a); if(GBUSY) return ""; if(!id){ gMsg("Bu hesabın proje kimliği yok. Hesap bilgisindeki Git adresi kutusuna Apps Script adresini ya da Komut Dosyası Kimliğini yaz.","r"); return ""; }
+  if(!gTok(a)){ gMsg("Önce bu hesap için Google bağlantısı kur (aşağıda 🔑 Google bağlantısı).","r"); var d=$("gSet"); if(d) d.open=true; return ""; } return id; }
+function gUI(){ var a=ACC[ai]; if(!a||!$("gChipCur")) return;
+  var gs=gO(a,"gs"), gt=gO(a,"gt"), n=setOf(a).n, sent=0, q, pend=gPendList(a), id=gId(a), cu=(gs[cur]===tok(taId(a,cur)));
+  for(q=0;q<n;q++){ if(gs[q]===tok(taId(a,q))) sent++; }
+  var c=$("gChipCur"), dpl=(gO(a,"dd")[cur]===gs[cur]); c.className="chip "+(cu?(dpl?"g":"o"):"r");
+  c.textContent=cu?(dpl?("✓ YAZILDI ve DAĞITILDI · "+(gt[cur]||"")):("✓ YAZILDI · "+(gt[cur]||"")+" — şimdi dağıtım gerekir")):"● YAZILMADI — bu parça Apps Script'e henüz yazılmadı";
+  var ge=$("gChipErr"); if(ge){ if(GERR&&GERR.ai===ai){ ge.style.display=""; ge.textContent="✗ Son deneme başarısız ("+String(GERR.t).slice(11)+"): "+((gHata(GERR.m)||{}).t||GERR.m.replace(/^✗\s*/,"").slice(0,90)); } else ge.style.display="none"; }
+  $("gSendCur").className="gb"+(cu?" done":"");
+  $("gSendAll").textContent="☁ Kırmızı parçaların hepsini yaz ("+staleList(a).length+")";
+  var d=$("gChipDep"), bc="gb";
+  if(pend.length){ d.className="chip o"; d.textContent="⏳ Yazıldı, dağıtım bekliyor: "+pend.map(function(k){ return partName(a,k); }).join(", "); bc="gb pend"; }
+  else if(a.dt){ d.className="chip g"; d.textContent="✓ Dağıtıldı · "+a.dt+(a.dv?" · sürüm "+a.dv:""); bc="gb done"; }
+  else { d.className="chip r"; d.textContent="● DAĞITIM YAPILMADI — önce parçayı yaz, sonra dağıt"; }
+  $("gDepOld").className=bc; $("gDepNew").className=bc;
+  $("gAcc").textContent=(a.e||a.n)+" · "+(id?"proje kimliği tamam":"⚠ proje kimliği yok")+" · "+(gTok(a)?"Google bağlantısı AÇIK":"Google bağlantısı yok");
+  var ci=$("gCid"); if(ci&&!ci.value) ci.value=lsGet("gx_cid")||"";
+  var pb=$("pkgBanner"); if(pb) pb.style.display=pkgEmpty()?"":"none";
+}
+function gUseTok(){ var a=ACC[ai], t=($("gTokIn").value||"").trim().replace(/^Bearer\s+/i,""); if(t.length<20){ gMsg("Anahtar kısa görünüyor, tam yapıştır.","r"); return; } gSetTok(a,t,3300); $("gTokIn").value=""; gMsg("✓ Anahtar alındı (yalnız bellekte, yaklaşık 55 dk).","g"); refresh(); }
+function gConnect(){ var a=ACC[ai], cid=($("gCid").value||"").trim(); if(!cid){ gMsg("Önce Google Client ID yaz.","r"); return; } lsSet("gx_cid",cid);
+  function go2(){ try{ google.accounts.oauth2.initTokenClient({client_id:cid,scope:GSCOPE,
+      callback:function(r){ if(r&&r.access_token){ gSetTok(a,r.access_token,r.expires_in); gMsg("✓ Ana hesap bağlandı. Altı hesabın projelerine bu hesapla yazılır.","g"); refresh(); } else gMsg("Bağlantı kurulamadı: "+((r&&(r.error_description||r.error))||"bilinmeyen hata"),"r"); },
+      error_callback:function(e){ gMsg("Google girişi açılamadı ("+((e&&e.type)||"hata")+"). Bu adres izinli değilse erişim anahtarı yapıştırma yolunu kullan.","r"); }}).requestAccessToken(); }
+    catch(e){ gMsg("Google girişi başlatılamadı: "+e.message,"r"); } }
+  if(window.google&&google.accounts&&google.accounts.oauth2){ go2(); return; }
+  var sc=document.createElement("script"); sc.src="https://accounts.google.com/gsi/client"; sc.onload=go2; sc.onerror=function(){ gMsg("Google giriş betiği yüklenemedi (internet ya da adres engeli). Erişim anahtarı yapıştırma yolunu dene.","r"); }; document.head.appendChild(sc); }
+function pkgEmpty(){ return [].some.call(document.querySelectorAll("textarea[id]"),function(t){ return /^[a-z]\d+$/.test(t.id)&&!t.value; }); }
+function gJobs(a,list){ return list.map(function(k){ var id=taId(a,k); return {k:k,nm:partName(a,k),src:$(id).value,t:tok(id)}; }); }
+/* Bir projeye yazar: yedek al, aynı adlı dosyaları değiştir (yoksa sor/ekle), yaz, doğrula, durumu işle. Söz döner. */
+function gPut(a,id,jobs){
+  var order=[],q; for(q=0;q<setOf(a).n;q++) order.push(partName(a,q));
+  var empty=jobs.filter(function(j){ return !j.src.trim(); });
+  if(empty.length) return Promise.reject(new Error("Parça metni boş ("+empty.map(function(j){ return j.nm; }).join(", ")+"). Önce paket dosyasını seç."));
+  return gFetch(a,"GET",GAPI+id+"/content").then(function(c){
+    var files=(c.files||[]).map(function(f){ return {name:f.name,type:f.type,source:f.source}; }), added=[];
+    GBAK[id]={t:nowStamp(),id:id,data:c};
+    if(!files.some(function(f){ return f.name==="appsscript"; })) throw new Error("Projede appsscript (manifest) dosyası yok; yazma durduruldu.");
+    jobs.forEach(function(j){ var ix=-1,x; for(x=0;x<files.length;x++){ if(files[x].name===j.nm){ ix=x; break; } }
+      if(ix>=0) files[ix].source=j.src;
+      else { var pos=files.length; for(x=0;x<files.length;x++){ if(order.indexOf(files[x].name)>j.k){ pos=x; break; } } files.splice(pos,0,{name:j.nm,type:"SERVER_JS",source:j.src}); added.push(j.nm); } });
+    if(added.length&&!confirm(hesapAd(a)+": projede şu dosyalar yok, yeni dosya olarak eklensin mi?\n"+added.join(", "))) throw new Error("Vazgeçildi.");
+    return gFetch(a,"PUT",GAPI+id+"/content",{files:files});
+  }).then(function(r){
+    var got={}, ts=nowStamp(); (r.files||[]).forEach(function(f){ got[f.name]=(f.source||"").length; });
+    var bad=jobs.filter(function(j){ return got[j.nm]!==j.src.length; });
+    jobs.forEach(function(j){ a.c[j.k]=j.t; ctOf(a)[j.k]=ts; gO(a,"gs")[j.k]=j.t; gO(a,"gt")[j.k]=ts; }); save();
+    return {bad:bad,ts:ts};
+  });
+}
+function gSend(list){
+  var a=ACC[ai], id=gPre(a); if(!id) return;
+  if(!list.length){ gMsg("Yazılacak kırmızı parça yok.","g"); return; }
+  var jobs=gJobs(a,list), nm=jobs.map(function(j){ return j.nm; }).join(", ");
+  if(!confirm(nm+"\n"+hesapAd(a)+" hesabındaki Apps Script projesine yazılsın mı?\nAynı adlı dosyanın içi değişir; önce yedek alınır.\nBu işlem dağıtımı değiştirmez.")){ gMsg("Vazgeçildi. Hiçbir şey yazılmadı.","o"); return; }
+  gBusy(true); gMsg("Apps Script'e yazılıyor…","o");
+  gPut(a,id,jobs).then(function(r){
+    if(r.bad.length) gMsg("⚠ Yazıldı: "+nm+"\nAma şu dosyaların boyutu doğrulanamadı: "+r.bad.map(function(j){ return j.nm; }).join(", ")+". Apps Script'te son satırı kontrol et. Sonra dağıt.","o");
+    else gMsg("✓ Yazıldı ve doğrulandı: "+nm+" ("+r.ts.slice(11)+"). Şimdi dağıtım gerekir.","g");
+  }).catch(function(e){ gMsg("✗ "+e.message,e.message==="Vazgeçildi."?"o":"r"); }).then(function(){ gBusy(false); refresh(); });
+}
+/* Altı hesaba sırayla yaz (her projede yedek alınır; bir hesap hata verirse diğerlerine devam eder) */
+function gAllGate(){ if(GBUSY) return false; if(!gTok(ACC[0])){ gMsg("Önce ana hesapla Google bağlantısı kur (aşağıda 🔑 Google bağlantısı).","r"); var d=$("gSet"); if(d) d.open=true; return false; } if(pkgEmpty()){ gMsg("✗ GAS parçaları yüklü değil. Önce 📂 Paket dosyasını seç.","r"); return false; } return true; }
+function gAllWrite(){
+  if(!gAllGate()) return;
+  var plan=ACC.map(function(a){ return {a:a,id:gId(a),list:staleList(a)}; }), todo=plan.filter(function(p){ return p.id&&p.list.length; });
+  if(!todo.length){ gMsg(plan.some(function(p){ return !p.id; })?"Yazılacak parça yok; proje kimliği eksik hesap var.":"✓ Hiçbir hesapta yazılacak kırmızı parça yok.","g"); return; }
+  if(!confirm("Şu hesaplara yazılsın mı?\n"+plan.map(function(p){ return hesapAd(p.a)+": "+(p.id?(p.list.length?p.list.length+" parça":"yazılacak yok"):"⚠ kimlik yok"); }).join("\n")+"\n\nHer projede önce yedek alınır.")){ gMsg("Vazgeçildi. Hiçbir şey yazılmadı.","o"); return; }
+  gBusy(true); var rep=[], ch=Promise.resolve();
+  todo.forEach(function(p){ ch=ch.then(function(){ gMsg(hesapAd(p.a)+" yazılıyor…","o"); var jobs=gJobs(p.a,p.list);
+    return gPut(p.a,p.id,jobs).then(function(r){ rep.push((r.bad.length?"⚠ ":"✓ ")+hesapAd(p.a)+": "+jobs.length+" parça yazıldı"+(r.bad.length?" (boyut farkı: "+r.bad.map(function(j){ return j.nm; }).join(", ")+")":"")); }, function(e){ rep.push("✗ "+hesapAd(p.a)+": "+e.message); }); }); });
+  ch.then(function(){ gMsg(rep.join("\n")+"\nŞimdi dağıtım gerekir.",rep.some(function(r){ return r.charAt(0)==="✗"; })?"r":"g"); }).then(function(){ gBusy(false); refresh(); renderList(); });
+}
+/* Yazılmış ama dağıtılmamış hesaplarda mevcut dağıtımı yeni sürüme bağlar (tek sürümlü dağıtım varsa; birden fazlaysa atlar) */
+function gDepAuto(a,id){ var desc="Gıcır "+nowStamp(), dep;
+  return gFetch(a,"GET",GAPI+id+"/deployments").then(function(r){ var ds=(r.deployments||[]).filter(function(d){ return d.deploymentConfig&&d.deploymentConfig.versionNumber; });
+    if(ds.length!==1) throw new Error("sürümlü dağıtım sayısı "+ds.length+"; bu hesabı tek tek dağıt"); dep=ds[0]; return gFetch(a,"POST",GAPI+id+"/versions",{description:desc}); })
+  .then(function(v){ return gFetch(a,"PUT",GAPI+id+"/deployments/"+dep.deploymentId,{deploymentConfig:{scriptId:id,versionNumber:v.versionNumber,manifestFileName:"appsscript",description:desc}}).then(function(){ return v.versionNumber; }); })
+  .then(function(vn){ a.dd=Object.assign({},gO(a,"gs")); a.dt=nowStamp(); a.dv=vn; save(); return vn; });
+}
+function gAllDeploy(){
+  if(GBUSY) return; if(!gTok(ACC[0])){ gMsg("Önce ana hesapla Google bağlantısı kur.","r"); var d=$("gSet"); if(d) d.open=true; return; }
+  var todo=ACC.filter(function(a){ return gId(a)&&gPendList(a).length; });
+  if(!todo.length){ gMsg("Dağıtım bekleyen hesap yok.","g"); return; }
+  if(!confirm("Şu hesapların MEVCUT dağıtımı yeni sürüme bağlanacak (adres değişmez):\n"+todo.map(function(a){ return hesapAd(a)+" ("+gPendList(a).length+" parça)"; }).join("\n")+"\n\nDevam edilsin mi?")){ gMsg("Vazgeçildi. Hiçbir şey dağıtılmadı.","o"); return; }
+  gBusy(true); var rep=[], ch=Promise.resolve();
+  todo.forEach(function(a){ ch=ch.then(function(){ gMsg(hesapAd(a)+" dağıtılıyor…","o"); return gDepAuto(a,gId(a)).then(function(vn){ rep.push("✓ "+hesapAd(a)+": sürüm "+vn); }, function(e){ rep.push("✗ "+hesapAd(a)+": "+e.message); }); }); });
+  ch.then(function(){ gMsg(rep.join("\n"),rep.some(function(r){ return r.charAt(0)==="✗"; })?"r":"g"); }).then(function(){ gBusy(false); refresh(); renderList(); });
+}
+/* Paket dosyası: telefondaki tam dosyadan parçaları ve proje kimliklerini belleğe okur (hiçbir yere yüklenmez) */
+function pkgPick(){ $("pkgFile").click(); }
+function pkgLoad(inp){ var f=inp.files&&inp.files[0]; if(!f) return; var r=new FileReader();
+  r.onerror=function(){ gMsg("✗ Dosya okunamadı.","r"); };
+  r.onload=function(){ try{ var doc=new DOMParser().parseFromString(String(r.result),"text/html"), n=0;
+    [].forEach.call(doc.querySelectorAll("textarea[id]"),function(t){ if(!/^[a-z]\d+$/.test(t.id)) return; var d=$(t.id); if(d&&t.value.trim()){ d.value=t.value; delete HC[t.id]; n++; } });
+    if(!n) throw new Error("Bu dosyada GAS parçası bulunamadı (doğru paket dosyası mı?).");
+    var txt="", m, k=0; [].forEach.call(doc.scripts,function(x){ txt+=x.textContent; }); m=/var U_DEF_AD=\{([^}]*)\}/.exec(txt);
+    if(m){ var re=/'([^']+)':'([^']+)'/g, x; while((x=re.exec(m[1]))){ ACC.forEach(function(a){ if(a.n===x[1]&&!a.u){ a.u=x[2]; k++; } }); } }
+    save(); renderList(); render(); gMsg("✓ "+n+" parça belleğe yüklendi"+(k?" · "+k+" proje kimliği alındı":"")+".","g");
+  }catch(e){ gMsg("✗ "+e.message,"r"); } inp.value=""; };
+  r.readAsText(f); }
+/* ===== REHBER + SONUÇ PENCERESİ (18.12.2026) — yalnız sayfa; GAS parçalarına dokunulmadı ===== */
+var GK_SITE="https://gicirbeyin2-merkez.github.io/gicir-kabuk/", GK_ORIGIN="https://gicirbeyin2-merkez.github.io", GK_REPO="https://github.com/gicirbeyin2-merkez/gicir-kabuk";
+var GK_SEC=[
+ {id:"gun",ik:"▶",c:"#3ddc84",t:"Her kullanımda: yaz ve dağıt",o:"Günlük akış. Sırayla yap. Her adımda ne göreceğin yazılı.",s:[
+  {t:"Siteyi aç",d:"Chrome'da aşağıdaki adresi aç.\nSayfayı **yenileme**: yenilersen Google bağlantısı ve yüklenen parçalar silinir, baştan yapman gerekir (yaklaşık 2 dakika).",l:[["Siteyi aç",GK_SITE]]},
+  {t:"Google'a bağlan (yaklaşık 55 dakika geçerli)",d:"Hesap satırlarından **Merkez**'e dokun. Açılan bölümde **☁ Apps Script'e gönder** kartının en altında **🔑 Google bağlantısı** satırına dokun.\nClient ID kutusu daha önce yapıştırdıysan dolu gelir. Boşsa yapıştır (Rehber → Google Cloud → adım 8).\n**Google ile bağlan**'a bas, ana hesabı seç.\nGöreceğin: yeşil «✓ Ana hesap bağlandı» sonuç penceresi.",w:"«Google bu uygulamayı doğrulamadı» çıkarsa **Devam Et**'e bas («Güvenliğe geri dön»e değil). Bu normal: uygulama test modunda ve senin kendi uygulaman. İzin kutuları çıkarsa hepsini işaretle."},
+  {t:"Paket dosyasını seç",d:"Sayfanın en üstündeki **📂 Paket dosyası** kartında **Paket dosyasını seç**'e bas. Telefondan **gicir_gas_tum_parcalar_v113.html** dosyasını seç (1,4 MB'lık tam dosya).\nGöreceğin: yeşil «parça belleğe yüklendi» penceresi.\nParçalar yalnız sayfanın belleğinde durur, hiçbir yere gönderilmez.",x:"**index.html**'yi seçme. O kısa kabuk dosyasıdır, içinde parça yoktur."},
+  {t:"Parçayı Apps Script'e yaz",d:"Hesap satırını aç → numaralı dairelerden istediğin parçaya dokun (yalnız o parçaya geçer) → **☁ Bu parçayı Apps Script'e yaz** → açılan soruda **Tamam**.\nEkranda büyük bir **sonuç penceresi** açılır: **yeşil = oldu**, **kırmızı = olmadı** (nedenini ve ne yapacağını yazar).",w:"Yeni bir şeyi ilk kez deniyorsan önce kısa, önemsiz bir parçayla dene (ör. Ajans parça 6)."},
+  {t:"Renklere bak (parça durumu)",d:"Yaz düğmesinin altındaki satır durumu tek bakışta söyler:\n🔴 **YAZILMADI**: parça Apps Script'e henüz yazılmadı\n🟠 **YAZILDI — dağıtım gerekir**: yazıldı ama canlı sistem hâlâ eski sürümü çalıştırıyor\n🟢 **YAZILDI ve DAĞITILDI**: canlıda\nSon deneme hata verdiyse ayrıca kırmızı «✗ Son deneme başarısız» satırı çıkar."},
+  {t:"Dağıt",d:"**🚀 Mevcut dağıtımı güncelle** → bilgi penceresini oku (hangi dağıtım, hangi sürüm) → **Tamam**. Adres değişmez.\nBirden çok hesabı birden dağıtmak için **🚀 Tümünde dağıt**.",x:"**＋ Yeni dağıtım**'a basma. Web uygulaması adresi (/exec) değişir, Merkez'deki ve telefondaki adresleri yeniden yazman gerekir."},
+  {t:"Bitti mi kontrol et",d:"Dağıtım satırı yeşil olmalı: «✓ Dağıtıldı · saat · sürüm N». Hesap satırında turuncu «⏳ dağıtım bekliyor» yazısı kalmamalı."}
+ ]},
+ {id:"git",ik:"🐙",c:"#b18cff",t:"GitHub (bir kerelik)",o:"Kabuk sayfasını internete koyar. Yalnız index.html yüklenir; GAS kodu yoktur.",s:[
+  {t:"GitHub'a giriş yap",d:"Hesabın hazır: **gicirbeyin2-merkez**. Giriş yapılı olduğundan emin ol.",l:[["GitHub'ı aç","https://github.com"]]},
+  {t:"Depo oluştur",d:"**Public** (Halk) seç: ücretsiz Pages için şart. **Add a README file** kutusunu işaretle. Yeşil **Create repository**'ye bas.\nSayfa Türkçe çevrilirse: Halk = Public, ana = main.",k:[["Repository name (depo adı)","gicir-kabuk"]],l:[["Yeni depo oluştur","https://github.com/new"]]},
+  {t:"index.html'yi yükle",d:"**choose your files**'a dokun → telefondan **index.html** (kısa dosya) seç. Dosya adı tam **index.html** olmalı («index (1).html» olmasın). Aşağı kaydırıp **Commit changes**'e bas.\nKabuğu güncelleyeceğin zaman aynı sayfaya aynı adlı dosyayı yükle: üzerine yazar.",l:[["Yükleme sayfası",GK_REPO+"/upload/main"]],x:"1,4 MB'lık tam dosyayı (gicir_gas_tum_parcalar…) ASLA yükleme. İçinde GAS kodların var, depo herkese açık."},
+  {t:"Pages'i aç",d:"**Source: Deploy from a branch**. **Branch: main**, klasör **/ (root)**, **Save**.\nAyar sayfası görünmezse depo sayfasında **Daha (More) → Settings → Pages** yolunu izle.",l:[["Pages ayarları",GK_REPO+"/settings/pages"]]},
+  {t:"Yayını kontrol et",d:"1–3 dakika sonra Pages sayfasının üstünde «Your site is live at…» yazar. Siteyi açınca en üstte **📂 Paket dosyası** kartını görmelisin.",k:[["Site adresin",GK_SITE]],l:[["Siteyi aç",GK_SITE]]},
+  {m:"i",t:"Ücretsiz mi, süresi var mı?",d:"Herkese açık depolarda GitHub Pages ücretsizdir; süre sınırı yoktur. Sınırlar bizim iş için çok bol."}
+ ]},
+ {id:"cloud",ik:"☁",c:"#4f9bf0",t:"Google Cloud (bir kerelik)",o:"Ana hesap (Merkez) ile yap. Her sayfada sağ üstteki simgeden doğru hesapta olduğunu kontrol et.",s:[
+  {t:"Apps Script API'yi aç (ana hesap)",d:"**Google Apps Script API** satırını **Açık** yap.",l:[["Apps Script ayarları","https://script.google.com/home/usersettings"]]},
+  {t:"Cloud projesi aç",d:"Proje adını yaz. Ebeveyn kaynağı **No organization** kalsın. **Yaratmak**'a bas.\nİlk girişte hizmet şartları çıkarsa ülke **Türkiye**'yi seç ve kabul et.",k:[["Proje adı","gicir-kabuk"]],l:[["Yeni proje","https://console.cloud.google.com/projectcreate"]],w:"«Ücretsiz başlayın» (deneme) düğmesine basma. Kart ister, bize gerekmez."},
+  {t:"Apps Script API'yi etkinleştir",d:"Mavi **Olanak vermek** (Enable) düğmesine bas. «API etkin» görününce tamam. «Create credentials» önerisine şimdi basma.",l:[["Apps Script API sayfası","https://console.cloud.google.com/apis/library/script.googleapis.com"]]},
+  {t:"İzin ekranı (OAuth)",d:"**Get started** (Başlayın) → uygulama adı: aşağıdaki. Destek e-postası: ana hesap. **Kitle: Harici (External)**. İletişim e-postası: ana hesap. Şartları kabul et → **Create**.\nGöreceğin: «OAuth yapılandırması oluşturuldu».",k:[["Uygulama adı","Gicir Kabuk"]],l:[["OAuth genel bakış","https://console.cloud.google.com/auth/overview"]]},
+  {t:"Test kullanıcısı ekle",d:"Yayın durumu **Test** kalmalı. **+ Kullanıcı ekle** → ana hesabın Gmail adresini yaz → **Kaydet**. Listede adres görünmeli.",l:[["Kitle (Audience)","https://console.cloud.google.com/auth/audience"]],x:"**Uygulamayı yayınla**'ya BASMA."},
+  {t:"İzinleri (kapsam) ekle",d:"**Kapsam ekle veya kaldır** → en alttaki **Kapsamları manuel olarak ekleyin** kutusuna iki adresi alt alta yapıştır (tablodaki kutuları işaretleme) → **Tabloya ekle** → **Güncelleme** → sayfa altında **Kaydetmek**.\nGöreceğin: «Hassas kapsamlarınız» altında .deployments ve .projects.",k:[["İzin 1","https://www.googleapis.com/auth/script.projects"],["İzin 2","https://www.googleapis.com/auth/script.deployments"]],l:[["Veri erişimi","https://console.cloud.google.com/auth/scopes"]]},
+  {t:"OAuth istemcisi oluştur",d:"Uygulama türü: **Web uygulaması**. Adı yaz. **URI ekle** → aşağıdaki kaynağı yapıştır. Yönlendirme URI'lerini boş bırak. **Yaratmak**.",k:[["İstemci adı","Gicir Kabuk"],["Yetkilendirilmiş JavaScript kaynağı",GK_ORIGIN]],l:[["İstemci oluştur","https://console.cloud.google.com/auth/clients/create"]],w:"Kaynakta sonda **/** olmasın ve **gicir-kabuk** yazmasın. Ayarın etkinleşmesi 5 dakika ile birkaç saat arası sürebilir."},
+  {t:"Client ID'yi kopyala",d:"Açılan pencerede **Müşteri Kimliği** satırının yanındaki kopyala simgesine bas, sonra **TAMAM**. Kimlik **…apps.googleusercontent.com** ile biter.\nKaybedersen İstemciler sayfasında **Gicir Kabuk**'a dokununca yine görürsün.",l:[["İstemciler","https://console.cloud.google.com/auth/clients"]],x:"**Müşteri sırrı (Client secret)** bize gerekmez. Ekran görüntüsüne alma, kimseye gösterme."},
+  {t:"Kabukta bağlan",d:"«Her kullanımda» bölümü, adım 2. **🔑 Google bağlantısı**'na Client ID'yi yapıştır (sayfa hatırlar) → **Google ile bağlan**."}
+ ]},
+ {id:"drive",ik:"📁",c:"#ffb300",t:"Drive paylaşımı (5 hesap, hesap başına bir kerelik)",o:"Ana hesabın (Merkez) diğer 5 projeyi düzenleyebilmesi için. Merkez kendi hesabı: onda gerekmez. Yapılmazsa yazarken HTTP 403 çıkar.",s:[
+  {m:"i",t:"Nasıl paylaşılır (5 hesapta aynı)",d:"1) Paylaşılacak **hesaba geç** (Chrome hesap simgesi ya da Drive uygulaması).\n2) Drive'da Apps Script projesinin adını ara (simgesi «script»).\n3) Dosyanın **⋮** menüsü → **Paylaş / Erişimi yönetin**.\n4) Sağ üstte **kişi + simgesi** → ana hesabın e-postasını yaz → yetkiyi **Düzenleyen (Editor)** yap → **Gönder**.\n5) **Genel erişim → Değiştir → Kısıtlanmış** seç.\nGöreceğin: listede ana hesap «Düzenleyen», genel erişim «Kısıtlanmış».",l:[["Google Drive","https://drive.google.com"],["Apps Script projeleri","https://script.google.com/home"]],x:"Genel erişimde **Düzenleyen**'i seçme. Bağlantıyı bulan herkes kodunu düzenleyebilir. Genel erişim **Kısıtlanmış** olmalı."},
+  {t:"Beyin hesabı paylaşıldı",d:"Yukarıdaki beş adımı Beyin hesabında yap."},
+  {t:"Ajans hesabı paylaşıldı",d:"Yukarıdaki beş adımı Ajans hesabında yap."},
+  {t:"Tarama-1 hesabı paylaşıldı",d:"Yukarıdaki beş adımı Tarama-1 hesabında yap."},
+  {t:"Tarama-2 hesabı paylaşıldı",d:"Yukarıdaki beş adımı Tarama-2 hesabında yap."},
+  {t:"Pozisyon hesabı paylaşıldı",d:"Yukarıdaki beş adımı Pozisyon hesabında yap."},
+  {t:"Deneme yazması",d:"Paylaştığın hesabın kısa bir parçasını yaz (☁ Bu parçayı Apps Script'e yaz). Yeşil sonuç gelirse paylaşım tamamdır. Dağıtma."}
+ ]},
+ {id:"dagit",ik:"🚀",c:"#ffb35c",t:"Dağıtım (Apps Script tarafı)",o:"Yazmak ile dağıtmak ayrı işlemlerdir.",s:[
+  {m:"i",t:"Yazmak ≠ dağıtmak",d:"**Yaz**: Apps Script'teki dosyanın içini değiştirir. Canlı sistem (web uygulaması) hâlâ eski sürümü çalıştırır.\n**Dağıt**: yeni sürüm oluşturur ve mevcut dağıtımı ona bağlar. Canlıya ancak o zaman geçer."},
+  {t:"Mevcut dağıtımı güncelle (her zamanki yol)",d:"Hesabı aç → **🚀 Mevcut dağıtımı güncelle**. Pencerede dağıtımın kimliğinin son 8 hanesi, sürüm numarası ve açıklaması yazar. Doğruysa **Tamam**. Adres değişmez."},
+  {t:"Birden çok dağıtım varsa",d:"Numara yazmanı ister. En son güncellenen 1 numaradır. Hangisinin canlı olduğunu bilmiyorsan aşağıdaki bağlantıdan Apps Script'te kontrol et.",l:[["Apps Script projeleri","https://script.google.com/home"]]},
+  {t:"Apps Script'te kontrol et",d:"Projeyi aç → **Dağıt → Dağıtımları yönet**. Sürüm numarası arttı mı, açıklamada «Gıcır tarih saat» yazıyor mu bak.",l:[["Apps Script projeleri","https://script.google.com/home"]]},
+  {t:"Bozulursa geri al",d:"Projeyi aç → **Dağıt → Dağıtımları yönet** → dağıtımın kalem simgesi → **Sürüm** listesinden bir önceki sürümü seç → **Dağıt**.\nHer yazmadan önce sayfa yedek alır: Bağlantı bölümündeki **⬇ Son yedeği indir (.json)** düğmesiyle indirirsin."},
+  {m:"!",t:"Yeni dağıtım yalnız ilk kurulumda",d:"**＋ Yeni dağıtım** web uygulaması adresini (/exec) değiştirir. Merkez'deki ve telefondaki adresleri yeniden yazman gerekir. Basmadan önce uyarı çıkar."}
+ ]},
+ {id:"sorun",ik:"🛠",c:"#e8605c",t:"Sorun giderme",o:"Ekranda çıkan hataya göre bak. Sonuç penceresi de aynı çözümü yazar.",s:[
+  {m:"!",t:"HTTP 403: The caller does not have permission",d:"Ana hesabın o projeyi düzenleme yetkisi yok. Projeyi Drive'dan ana hesapla **Düzenleyen** olarak paylaş.",l:[["Google Drive","https://drive.google.com"]]},
+  {m:"!",t:"403: Apps Script API has not been used / disabled",d:"Cloud projesinde API kapalı. **Olanak vermek**'e bas, 1–2 dakika bekle, tekrar dene.",l:[["Apps Script API sayfası","https://console.cloud.google.com/apis/library/script.googleapis.com"]]},
+  {m:"!",t:"403: User has not enabled the Apps Script API",d:"Ana hesapta **Google Apps Script API** düğmesi kapalı. Aç.",l:[["Apps Script ayarları","https://script.google.com/home/usersettings"]]},
+  {m:"!",t:"HTTP 404",d:"Proje bulunamadı: proje kimliği yanlış ya da projeye erişim yok. Hesap satırında **Git** adresi kutusunda Apps Script adresi ya da Komut Dosyası Kimliği doğru mu bak. Paylaşım yapıldı mı kontrol et."},
+  {m:"!",t:"Google bağlantısı yok ya da süresi doldu / HTTP 401",d:"Bağlantı yaklaşık 55 dakika geçerli. **🔑 Google bağlantısı** → **Google ile bağlan**. Paket dosyası belleğe yüklüyse yeniden seçmen gerekmez."},
+  {m:"!",t:"Parça metni boş / GAS parçaları yüklü değil",d:"Sayfa yenilenmiş. **📂 Paket dosyasını seç** ile tam dosyayı tekrar seç."},
+  {m:"!",t:"origin_mismatch / redirect_uri_mismatch",d:"OAuth istemcisindeki JavaScript kaynağı yanlış ya da henüz etkinleşmedi. Tam şu olmalı: https://gicirbeyin2-merkez.github.io (sonda / yok, gicir-kabuk yok). Kaydettikten sonra 5 dakika ile birkaç saat bekle.",l:[["İstemciler","https://console.cloud.google.com/auth/clients"]]},
+  {m:"!",t:"access_denied / «uygulama engellendi»",d:"Giriş yaptığın hesap test kullanıcısı değil. Kitle sayfasında ana hesabın ekli olduğunu kontrol et. Yayın durumu «Test» kalmalı.",l:[["Kitle (Audience)","https://console.cloud.google.com/auth/audience"]]},
+  {m:"!",t:"Google giriş penceresi açılmadı",d:"Açılır pencere engelli olabilir. Chrome adres çubuğundaki engel simgesinden izin ver, tekrar dene. Sayfa https://gicirbeyin2-merkez.github.io/… adresinden açık olmalı (dosya olarak değil)."},
+  {m:"!",t:"HTTP 429",d:"Çok sık istek. Bir dakika bekleyip tekrar dene."},
+  {m:"!",t:"Sayfa yenilendi, her şey silindi",d:"Normal. «Her kullanımda» bölümü adım 2 ve 3'ü tekrarla (yaklaşık 2 dakika)."},
+  {m:"!",t:"⚠ Kopyalama kayıtları saklanamıyor",d:"Dosya content:// gibi bir adresten açılmış. Siteyi https adresinden aç.",l:[["Siteyi aç",GK_SITE]]}
+ ]}
+];
+function gkGet(){ try{ return JSON.parse(lsGet("gx_gk2")||"{}")||{}; }catch(e){ return {}; } }
+function gkTog(k){ var o=gkGet(); o[k]=!o[k]; lsSet("gx_gk2",JSON.stringify(o)); gkRender(); }
+function gkTx(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>"); }
+var GK_CP=[];
+function gkCopy(n){ var v=GK_CP[n];
+  function ok(){ toast("✓ Kopyalandı"); }
+  function fb(){ var t=document.createElement("textarea"); t.value=v; t.style.cssText="position:fixed;left:0;top:0;opacity:0"; document.body.appendChild(t); t.focus(); t.select(); try{ document.execCommand("copy"); ok(); }catch(e){ toast("Kopyalanamadı: uzun basıp kopyala"); } t.remove(); }
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(v).then(ok,fb); return; } }catch(e){}
+  fb(); }
+function gkRender(){ var host=$("gkSteps"); if(!host) return; var o=gkGet(), op={}, h="", n=0, tot=0;
+  [].forEach.call(host.querySelectorAll("details.gsec"),function(d){ if(d.open) op[d.id]=1; });
+  GK_CP=[];
+  GK_SEC.forEach(function(sec){ var sn=0, st=0, b="";
+    sec.s.forEach(function(p,j){ var key=sec.id+"_"+j, d=!!o[key], nt=!!p.m; if(!nt){ st++; tot++; if(d){ sn++; n++; } }
+      b+='<div class="gst'+(d?" ok":"")+(nt?" nt":"")+'"><div class="gh"><span class="gn">'+(nt?p.m:(d?"✓":(j+1)))+'</span><b>'+esc(p.t)+'</b></div>';
+      if(p.d) b+='<div class="gd">'+gkTx(p.d)+'</div>';
+      (p.k||[]).forEach(function(k){ GK_CP.push(k[1]); b+='<div class="cp"><span>'+esc(k[0])+' (kopyala, yapıştır)</span><code>'+esc(k[1])+'</code><button class="g" onclick="gkCopy('+(GK_CP.length-1)+')">📋 Kopyala</button></div>'; });
+      (p.l||[]).forEach(function(l){ b+='<a class="vl" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'; });
+      if(p.w) b+='<div class="gw">⚠ '+gkTx(p.w)+'</div>';
+      if(p.x) b+='<div class="gx">🛑 '+gkTx(p.x)+'</div>';
+      if(!nt) b+='<button class="'+(d?"grn":"g")+'" onclick="gkTog(\''+key+'\')">'+(d?"✓ Tamam (geri al)":"Bu adımı tamamladım")+'</button>';
+      b+='</div>'; });
+    h+='<details class="gsec" id="gsec_'+sec.id+'" style="--c:'+sec.c+'"><summary><span>'+sec.ik+'</span><span>'+esc(sec.t)+'</span><span class="gsp">'+(st?sn+"/"+st:"bilgi")+'</span></summary><div class="s">'+esc(sec.o)+'</div>'+b+'</details>'; });
+  host.innerHTML=h; [].forEach.call(host.querySelectorAll("details.gsec"),function(d){ if(op[d.id]) d.open=true; });
+  var c=$("gkChip"); c.className="chip "+(n===tot?"g":(n?"o":"r")); c.textContent=(n===tot?"✓ ":"● ")+n+"/"+tot+" adım işaretli"; }
+function gkAc(id){ var k=$("gkKart"); if(k) k.open=true; var d=$("gsec_"+id); if(d){ d.open=true; setTimeout(function(){ d.scrollIntoView({behavior:"smooth",block:"start"}); },60); } }
+
+/* ---- Sonuç penceresi: her işlemin sonu ekranda büyük, renkli ve açık yazılır ---- */
+var GERR=null, GBT=0;
+function gSaat(){ return String(nowStamp()).slice(11); }
+function hesapAd(a){ var l=""; try{ l=accLabel(a); }catch(e){} return l?(l+" ("+a.n+")"):a.n; }
+function gHata(m){ var x=String(m||"");
+  if(/SERVICE_DISABLED|has not been used in project|API has not been used/i.test(x)) return {t:"Apps Script API bu Cloud projesinde kapalı",c:"**Olanak vermek** (Enable) düğmesine bas, 1–2 dakika bekle, tekrar dene.",l:[["Apps Script API sayfası","https://console.cloud.google.com/apis/library/script.googleapis.com"]],s:"cloud"};
+  if(/User has not enabled the Apps Script API/i.test(x)) return {t:"Ana hesapta Apps Script API düğmesi kapalı",c:"Ana hesapla ayar sayfasını aç, **Google Apps Script API** satırını **Açık** yap, tekrar dene.",l:[["Apps Script ayarları","https://script.google.com/home/usersettings"]],s:"cloud"};
+  if(/HTTP 403/.test(x)) return {t:"Ana hesabın bu projeyi düzenleme yetkisi yok",c:"Bu hesabın Apps Script projesini Drive'dan ana hesapla **Düzenleyen** olarak paylaş (genel erişim **Kısıtlanmış** kalsın). Paylaştıktan sonra tekrar dene.",l:[["Google Drive","https://drive.google.com"]],s:"drive"};
+  if(/HTTP 404/.test(x)) return {t:"Proje bulunamadı",c:"Proje kimliği yanlış ya da bu projeye erişimin yok. Hesap satırındaki **Git** adresini kontrol et. Paylaşımın yapıldığından emin ol.",s:"sorun"};
+  if(/HTTP 401|bağlantısı yok ya da süresi|Google bağlantısı kur|Önce ana hesapla Google/i.test(x)) return {t:"Google bağlantısı yok ya da süresi doldu",c:"**🔑 Google bağlantısı** → **Google ile bağlan**. Bağlantı yaklaşık 55 dakika geçerlidir.",s:"gun"};
+  if(/HTTP 429/.test(x)) return {t:"Çok sık istek gönderildi",c:"Bir dakika bekle, tekrar dene.",s:"sorun"};
+  if(/Parça metni boş|parçaları yüklü değil|paket dosyasını seç/i.test(x)) return {t:"GAS parçaları belleğe yüklü değil",c:"Sayfanın en üstünde **📂 Paket dosyasını seç** ile tam dosyayı seç. Sayfayı yenilersen parçalar silinir.",s:"gun"};
+  if(/proje kimliği/i.test(x)) return {t:"Bu hesabın proje kimliği yok",c:"Hesap satırında **Git** adresi kutusuna Apps Script adresini ya da Komut Dosyası Kimliğini yaz. Paket dosyasını seçince kimlikler kendiliğinden dolar.",s:"gun"};
+  if(/ulaşılamadı/.test(x)) return {t:"Google'a ulaşılamadı",c:"İnternet bağlantını kontrol et, tekrar dene.",s:"sorun"};
+  if(/giriş betiği|Google girişi/i.test(x)) return {t:"Google giriş penceresi açılamadı",c:"Açılır pencere engelli olabilir. Chrome adres çubuğundan izin ver, tekrar dene.",s:"sorun"};
+  if(/HTTP 400/.test(x)) return {t:"Google isteği kabul etmedi (400)",c:"Hiçbir şey yazılmamıştır. Ekran görüntüsünü Claude'a göster.",s:"sorun"};
+  if(/appsscript/i.test(x)) return {t:"Projede appsscript (manifest) dosyası yok",c:"Yazma güvenlik için durduruldu. Proje ayarlarında «appsscript.json» dosyasını göster ve tekrar dene.",s:"sorun"};
+  return null; }
+function gBar(t,c){ var b=$("gBar"); if(!b) return; clearTimeout(GBT); if(!t){ b.style.display="none"; return; } b.className="b"+(c||"o"); b.textContent=t; b.style.display="block"; if(!/…$/.test(t)) GBT=setTimeout(function(){ b.style.display="none"; },5000); }
+function gOvKapat(){ var ov=$("gOv"); if(ov) ov.className=""; }
+function gSonuc(t,c){ var ov=$("gOv"), bx=$("gOvB"); if(!ov||!bx) return;
+  var col={g:"#3ddc84",r:"#e8605c",o:"#ffb35c"}[c]||"#ffb35c", ic={g:"✓",r:"✗",o:"⚠"}[c]||"⚠", tit={g:"Tamam, oldu",r:"Olmadı",o:"Dikkat"}[c]||"Dikkat";
+  var lines=String(t).split("\n"), rows="", help=[], seen={}, hint="";
+  lines.forEach(function(L){ var k=L.charAt(0), cc=k==="✓"?"g":(k==="✗"?"r":(k==="⚠"?"o":""));
+    rows+='<div class="ovr'+(cc?" "+cc:"")+'">'+esc(L)+'</div>';
+    if(cc==="r"||(c==="r"&&lines.length===1)){ var x=gHata(L); if(x&&!seen[x.t]){ seen[x.t]=1; help.push(x); } } });
+  if(/Şimdi dağıtım gerekir/.test(t)) hint="Sıradaki adım: **🚀 Mevcut dağıtımı güncelle**. Dağıtmazsan canlı sistem eski sürümde kalır.";
+  var hh=""; help.forEach(function(x){ hh+='<div class="ovh"><b>'+esc(x.t)+'</b><div>'+gkTx(x.c)+'</div>'+(x.l||[]).map(function(l){ return '<a class="vl" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'; }).join("")+(x.s?'<button class="g" onclick="gOvKapat();gkAc(\''+x.s+'\')">📘 Rehberde göster</button>':"")+'</div>'; });
+  bx.style.setProperty("--oc",col);
+  bx.innerHTML='<div class="ovi">'+ic+'</div><div class="ovt">'+tit+'</div><div class="ovs">'+esc(gSaat())+'</div>'+rows+(hint?'<div class="ovn">'+gkTx(hint)+'</div>':"")+hh+'<button class="ovk" onclick="gOvKapat()">Tamam</button>';
+  bx.scrollTop=0; ov.className="on"; }
+function gMsg(t,c){ c=c||"o"; t=String(t); var e=$("gMsg");
+  if(e){ e.className="chip "+c; e.textContent="Son işlem "+gSaat()+" · "+t; }
+  if(c==="r"&&t.charAt(0)==="✗"&&t.indexOf("\n")<0&&t.indexOf("Vazgeçildi")<0) GERR={ai:ai,t:nowStamp(),m:t};
+  if(c==="g"&&/^✓ (Yazıldı|Mevcut dağıtım|Yeni dağıtım)/.test(t)) GERR=null;
+  if(c==="g"||c==="r"||t.charAt(0)==="⚠"){ gBar(""); gSonuc(t,c); } else gBar(t,c); }
+
+function gDeploy(mode){
+  var a=ACC[ai], id=gPre(a); if(!id) return;
+  if(!gPendList(a).length&&!confirm("Bu sayfadan yazılmış, dağıtılmamış parça yok. Yine de yeni sürüm oluşturulsun mu?")) return;
+  var desc="Gıcır "+nowStamp(), dep=null;
+  gBusy(true); gMsg("Dağıtımlar okunuyor…","o");
+  gFetch(a,"GET",GAPI+id+"/deployments").then(function(r){
+    if(mode==="yeni"){ if(!confirm("YENİ dağıtım açılsın mı?\nWeb uygulaması adresi (/exec) YENİ olur; Merkez ve telefondaki adresi değiştirmen gerekir.\nAdres aynı kalsın istiyorsan İptal'e bas, \"Mevcut dağıtımı güncelle\"yi kullan.")) throw new Error("Vazgeçildi."); return null; }
+    var ds=(r.deployments||[]).filter(function(d){ return d.deploymentConfig&&d.deploymentConfig.versionNumber; }).sort(function(x,y){ return String(y.updateTime).localeCompare(String(x.updateTime)); });
+    if(!ds.length) throw new Error("Sürümlü dağıtım bulunamadı. Önce \"Yeni dağıtım\" yap.");
+    var d=ds[0], tx=function(x){ return "…"+x.deploymentId.slice(-8)+" · sürüm "+x.deploymentConfig.versionNumber+" · "+(x.deploymentConfig.description||"açıklamasız")+" · "+String(x.updateTime||"").slice(0,16).replace("T"," "); };
+    if(ds.length>1){ var n=parseInt(prompt("Hangi dağıtım güncellensin? Numara yaz:\n"+ds.map(function(x,i){ return (i+1)+") "+tx(x); }).join("\n"),"1"),10); if(!(n>=1&&n<=ds.length)) throw new Error("Vazgeçildi."); d=ds[n-1]; }
+    else if(!confirm("Şu dağıtım yeni sürüme bağlanacak (adres değişmez):\n"+tx(d))) throw new Error("Vazgeçildi.");
+    return d;
+  }).then(function(d){ dep=d; gMsg("Yeni sürüm oluşturuluyor…","o"); return gFetch(a,"POST",GAPI+id+"/versions",{description:desc});
+  }).then(function(v){ gMsg("Dağıtım yapılıyor…","o"); var cfg={scriptId:id,versionNumber:v.versionNumber,manifestFileName:"appsscript",description:desc};
+    return (dep?gFetch(a,"PUT",GAPI+id+"/deployments/"+dep.deploymentId,{deploymentConfig:cfg}):gFetch(a,"POST",GAPI+id+"/deployments",cfg)).then(function(r){ return {r:r,v:v.versionNumber}; });
+  }).then(function(o){ var url=""; (o.r.entryPoints||[]).forEach(function(e){ if(e.webApp&&e.webApp.url) url=e.webApp.url; });
+    a.dd=Object.assign({},gO(a,"gs")); a.dt=nowStamp(); a.dv=o.v; save();
+    gMsg("✓ "+(dep?"Mevcut dağıtım güncellendi":"Yeni dağıtım açıldı")+" · sürüm "+o.v+(url?"\nAdres: "+url:""),"g");
+  }).catch(function(e){ gMsg("✗ "+e.message,e.message==="Vazgeçildi."?"o":"r"); }).then(function(){ gBusy(false); refresh(); });
+}
+function gBackupDl(){ var b=GBAK[gId(ACC[ai])]; if(!b){ gMsg("Bu oturumda henüz yedek yok (ilk yazmadan sonra oluşur).","r"); return; }
+  try{ var bl=new Blob([JSON.stringify(b.data)],{type:"application/json"}), l=document.createElement("a"); l.href=URL.createObjectURL(bl); l.download="yedek_"+b.id.slice(0,6)+".json"; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(l.href); l.remove(); },1500); }catch(e){ gMsg("Yedek indirilemedi.","r"); } }
+gkRender();
+fillAcc();
+paketUygula();
+cur=firstTodo();
+save();
+renderList();
+render();
+</script>
+<script id="gas-ses-js">
+/* TIK ve FIŞT SESİ: gicir_robot_v463.html'deki gikTik (v412) ve gikFist (v419) ile aynı ses ayarları. Ses dosyası yok, tarayıcı üretir; telefonun MEDYA sesiyle duyulur.
+   Düğme / numara / bağlantı = tık. Aşağı açılan kart ve hesap satırı = fışt (açılırken yukarı, kapanırken aşağı kayan). AYRI script: hata olsa da sayfa çalışır. */
+(function(){
+  var ac=null, nb=null, sonTik=0, sonSes=0, sonKart=null, sonDok=0;
+  function A(){
+    var C=window.AudioContext||window.webkitAudioContext; if(!C) return null;
+    if(!ac) ac=new C();
+    if(ac.state==='suspended') ac.resume();
+    return ac;
+  }
+  function tik(){
+    try{
+      var n=Date.now(); if(n-sonTik<60) return; sonTik=n;
+      var c=A(); if(!c) return;
+      var t=c.currentTime, o=c.createOscillator(), g=c.createGain();
+      o.type='triangle'; o.frequency.setValueAtTime(1800,t);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.3,t+0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.04);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+0.05);
+    }catch(e){}
+  }
+  function fist(acilis){
+    try{
+      var n=Date.now(); if(n-sonSes<200) return; sonSes=n;
+      var c=A(); if(!c) return;
+      if(!nb){ nb=c.createBuffer(1,c.sampleRate,c.sampleRate); var d=nb.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
+      var a=acilis?900:3000, b=acilis?3200:800, dur=acilis?0.16:0.14, v=acilis?0.5:0.4;
+      var t=c.currentTime, s=c.createBufferSource(); s.buffer=nb; s.loop=true;
+      var f=c.createBiquadFilter(); f.type='bandpass'; f.Q.value=1.2;
+      f.frequency.setValueAtTime(a,t); f.frequency.exponentialRampToValueAtTime(b,t+dur);
+      var g=c.createGain(); g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(v,t+dur*0.35); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); s.stop(t+dur+0.05);
+    }catch(e){}
+  }
+  document.addEventListener('pointerdown',function(){ try{ A(); }catch(x){} },true);   // ses motoru ilk dokunuşta uyanır
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var sm=t.closest('summary');
+    if(sm){ sonKart=sm.parentNode; sonDok=Date.now(); return; }                        // sesi açılma/kapanma olayında çalar
+    var bas=t.closest('.arh, .gk');
+    if(bas && !t.closest('a,button')){ var ar=bas.closest('.ar'); fist(!(ar&&ar.classList.contains('open'))); return; }
+    var b=t.closest('button, .dot, a[href]:not([download]), select, input[type="checkbox"], input[type="radio"]');
+    if(b && !b.disabled) tik();
+  },true);
+  document.addEventListener('toggle',function(e){                                     // yalnız kullanıcının dokunduğu kart; kopyalarken kodun açtığı kutu sessiz
+    if(e.target===sonKart && Date.now()-sonDok<800){ sonKart=null; fist(e.target.open); }
+  },true);
+})();
+</script>
+</body></html>
