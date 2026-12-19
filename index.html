@@ -169,7 +169,44 @@ a{color:#8cc4ff}
 #gBar.bo{background:#2a1f10;color:#ffb35c;border:1px solid #ffb35c}
 #gBar.bg{background:#10301d;color:#7be8a8;border:1px solid #3ddc84}
 #gBar.br{background:#2a1313;color:#ff9a97;border:1px solid #e8605c}
+/* 19.12.2026 EKRAN SİSTEMİ (robot uygulamasındaki menü düzeni) */
+.ekr{}
+#ekBar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;background:#000;border-bottom:1px solid #1f2a2a;padding:8px 2px;margin:0 0 8px}
+#ekBar #ekBack{flex:none;width:42px;height:42px;margin:0;padding:0;border-radius:50%;font-size:26px;line-height:1;background:#0c1111;border:1px solid #2b3a3a;color:#fff;display:none}
+#ekCr{flex:1;min-width:0;font-size:15px;color:#9fb0b0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ekCr a{color:#9fb0b0;text-decoration:none}
+#ekCr b{color:#fff}
+#ekCr i{font-style:normal;color:#5f7070;margin:0 2px}
+#ekDots{flex:none;display:flex;gap:6px}
+#ekDots a{position:relative;width:38px;height:38px;border-radius:12px;border:1px solid #2b3a3a;background:#0c1111;display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none}
+#ekDots a::after{content:"";position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;background:#e8605c}
+#ekDots a.g::after{background:#3ddc84}
+#ekMenu .ekm{display:flex;align-items:center;gap:12px;padding:16px 6px;border-bottom:1px solid #2b3a3a;cursor:pointer;text-decoration:none;color:inherit}
+#ekMenu .ei{flex:none;width:36px;text-align:center;font-size:26px}
+#ekMenu .et{flex:1;min-width:0}
+#ekMenu .et b{display:block;font-size:19px;color:#fff}
+#ekMenu .ev{font-size:13.5px;margin-top:2px;line-height:1.4}
+#ekMenu .ev.g{color:#3ddc84}#ekMenu .ev.r{color:#ff9a97}#ekMenu .ev.o{color:#ffb35c}#ekMenu .ev.n{color:#9fb0b0}
+#ekMenu .ek{flex:none;font-size:26px;color:#5f7070}
+.ar{border-left:5px solid var(--rc,#2b3a3a)}
+.am .alb{font-size:18px}
+body[data-ek="hesap"] .ar>.gk,body[data-ek="hesap"] .ar>.arh{display:none!important}
+body[data-ek="hesap"] .ar:not(.open){display:none!important}
+body[data-ek="hesap"] .ar.open{border-left:0;border-top:0}
+#ekHT{display:flex;align-items:center;gap:12px;border:1px solid var(--hc);border-left:8px solid var(--hc);border-radius:14px;background:#0c1111;padding:12px;margin:4px 0 8px}
+#ekHT .ekem{font-size:34px}
+#ekHT b{display:block;font-size:22px;color:var(--hc)}
+#ekHT small{color:#9fb0b0;font-size:13px}
+#ekTabs{display:flex;gap:6px;margin:6px 0 10px}
+#ekTabs button{flex:1;min-width:0;margin:0;padding:11px 2px;font-size:12.5px;border:1px solid #2b3a3a;border-radius:12px;background:#0c1111;color:#9fb0b0;font-weight:700}
+#ekTabs button.on{border-color:var(--hc);color:var(--hc);background:#0d1818}
+body[data-ek="hesap"] #wiz{border-color:var(--hc)}
+#ekGoogle>#gSet>summary{display:none}
+#ekGoogle .big,#ekToplu .big{font-size:20px;margin-bottom:4px}
+body[data-ek="hesap"] .ar.open{border:0!important;background:none!important;box-shadow:none!important;padding:0!important}
+body[data-ek="hesap"] .ar.open .arb{padding:0!important;border:0!important}
 </style></head><body>
+<div id="ekBar"><button id="ekBack" onclick="ekGeri()" aria-label="Geri">‹</button><div id="ekCr"></div><div id="ekDots"><a id="ekDP" onclick="ekGit('paket')" title="Paket dosyası">📂</a><a id="ekDG" onclick="ekGit('google')" title="Google bağlantısı">🔑</a></div></div>
 
 
 <h1 class="top">Gıcır GAS parçaları</h1>
@@ -186,6 +223,15 @@ a{color:#8cc4ff}
  <div class="chip r" id="pkgBanner" style="display:none">⚠ GAS parçaları yüklü değil. Telefondaki tam paket dosyasını seç.</div>
  <div class="s">Parçalar yalnız bu sayfanın belleğinde durur, sayfa yenilenince silinir, hiçbir yere yüklenmez. Tam dosyada zaten yüklüdür.</div>
  <button class="gb" onclick="pkgPick()">📂 Paket dosyasını seç</button><input type="file" id="pkgFile" accept=".html,text/html" style="display:none" onchange="pkgLoad(this)"></div>
+<div id="ekMenu" class="ekr" data-e="ana"></div>
+<div class="card ekr" id="ekToplu" data-e="toplu"><div class="big">⚡ Toplu işlemler</div>
+ <div class="s">Altı hesabın hepsine birden. Her projede önce yedek alınır, hata veren hesap atlanır, sonunda hesap hesap rapor çıkar.</div>
+ <button class="gb" onclick="gAllWrite()">☁ Tüm hesaplara yaz</button>
+ <div class="s">Kırmızı (yazılmamış) parçaları yazar. Dağıtmaz.</div>
+ <button class="gb" onclick="gAllDeploy()">🚀 Tümünde dağıt</button>
+ <div class="s">Yazılmış ama dağıtılmamış hesapların mevcut dağıtımını yeni sürüme bağlar. Adres değişmez.</div>
+</div>
+<div class="card ekr" id="ekGoogle" data-e="google"><div class="big">🔑 Google bağlantısı</div><div class="chip" id="ekGChip"></div></div>
 <details class="card" id="gkKart"><summary>📘 REHBER — nerede ne yapılır</summary>
  <div class="s">GitHub, Google Cloud, Drive paylaşımı, dağıtım ve sorun giderme. Her adımda ne yapılacağı, neyin kopyalanıp nereye yapıştırılacağı ve gidilecek adres yazılı. Bağlantılara dokunursan o sayfa açılır. «Bu adımı tamamladım» işareti bu tarayıcıda kalır.</div>
  <div class="chip" id="gkChip"></div><div id="gkSteps"></div>
@@ -226,7 +272,6 @@ a{color:#8cc4ff}
  <div class="big" style="font-size:17px">☁ Apps Script'e gönder</div>
  <div class="s" id="gAcc"></div>
  <button class="gb" id="gSendAll" onclick="gSend(staleList(ACC[ai]))">☁ Kırmızı parçaların hepsini yaz</button>
- <div class="row"><button class="gb" onclick="gAllWrite()">☁ Tüm hesaplara yaz</button><button class="gb" onclick="gAllDeploy()">🚀 Tümünde dağıt</button></div>
  <div class="chip o" id="gMsg" style="white-space:pre-wrap;word-break:break-word"></div>
  <div class="chip" id="gChipDep"></div>
  <div class="row"><button class="gb" id="gDepOld" onclick="gDeploy('mevcut')">🚀 Mevcut dağıtımı güncelle</button><button class="gb" id="gDepNew" onclick="gDeploy('yeni')">＋ Yeni dağıtım</button></div>
@@ -234,8 +279,8 @@ a{color:#8cc4ff}
   <div class="s">Anahtar yalnız bellekte durur (kaydedilmez), sayfayı kapatınca silinir, yaklaşık 55 dk geçerlidir. İzinler: script.projects ve script.deployments.</div>
   <label>Google Client ID (sayfa https adresinden açılıyorsa)</label><input id="gCid" autocomplete="off" onchange="lsSet('gx_cid',this.value.trim())">
   <button class="g" onclick="gConnect()">Google ile bağlan</button>
-  <label>veya erişim anahtarı yapıştır (content:// ile açılıyorsa)</label><input id="gTokIn" type="password" autocomplete="off">
-  <button class="g" onclick="gUseTok()">Anahtarı kullan</button>
+  <details class="mt"><summary>Yedek yol (genelde gerekmez): erişim anahtarı</summary><label>Erişim anahtarı yapıştır (yalnız dosya olarak açılıyorsa)</label><input id="gTokIn" type="password" autocomplete="off">
+  <button class="g" onclick="gUseTok()">Anahtarı kullan</button></details>
   <button class="g" onclick="gBackupDl()">⬇ Son yedeği indir (.json)</button>
   <div class="s">Her hesapta bir kez: script.google.com/home/usersettings → Google Apps Script API: Açık. Ayrıca Apps Script API'si etkin bir Google Cloud projesi ve OAuth istemcisi gerekir.</div>
  </details>
@@ -505,6 +550,10 @@ function markCopied(i){ var a=ACC[ai]; a.c[i]=tok(taId(a,i)); ctOf(a)[i]=nowStam
 ACC.forEach(function(a){ var n=setOf(a).n,k; for(k=0;k<n;k++){ if(a.d[k]===true&&a.c[k]===undefined) a.c[k]=tok(taId(a,k)); } });
 function firstTodo(){ var l=staleList(ACC[ai]); return l.length?l[0]:0; }
 /* ---- hesap satırları ---- */
+/* ---- hesap renk/simge (19.12.2026) ---- */
+var EKRENK={"Beyin":"#b18cff","Ajans":"#ffb35c","Merkez":"#2fd3c9","Tarama-1":"#4f9bf0","Tarama-2":"#3ddc84","Pozisyon":"#ffd54a"}, EKEM={"Beyin":"🧠","Ajans":"📰","Merkez":"🎯","Tarama-1":"🔍","Tarama-2":"🔎","Pozisyon":"📌"};
+function ekRenk(a){ return EKRENK[accLabel(a)]||"#8cc4ff"; }
+function ekEmoji(a){ return EKEM[accLabel(a)]||"📁"; }
 function rowInfo(a){ var l=staleList(a), n=setOf(a).n, t;
   if(!l.length){ var bc=0,q; for(q=0;q<n;q++){ if(st(a,q)==='base') bc++; } t=TK+n+'/'+n+(bc?' parça güncel · '+bc+' tanesi önceden kurulu sayıldı':' parça kopyalandı'); }
   else { var nm=l.slice(0,4).map(function(k){ return partName(a,k); }).join(', ')+(l.length>4?' …':''); t=esc(l.length+' parça güncellenmeli · '+nm); }
@@ -513,7 +562,7 @@ function rowInfo(a){ var l=staleList(a), n=setOf(a).n, t;
 function updRow(k){ var a=ACC[k]; if(!a||!$('ad'+k)) return; var r=rowInfo(a);
   var arEl=$('ar'+k); if(arEl) arEl.setAttribute('data-st', r.red?'r':'g');   /* v86: üst çizgideki okun rengi */
   $('ad'+k).className='ad '+(r.red?'red':'grn');
-  $('am'+k).innerHTML=esc(a.e||'Gmail yazılmadı')+' <span class="al">('+esc(accLabel(a))+')</span>';
+  $('am'+k).innerHTML='<b class="alb" style="color:'+ekRenk(a)+'">'+ekEmoji(a)+' '+esc(accLabel(a))+'</b><br><span class="al">'+esc(a.e||'Gmail yazılmadı')+' · '+esc(a.n||'')+'</span>';
   var as=$('as'+k); as.className='as '+(r.red?'r':'g'); as.innerHTML=r.text;
   $('ag'+k).href=accGitUrl_(a); }
 function renderList(){
@@ -523,16 +572,17 @@ function renderList(){
   for(k=0;k<ACC.length;k++) updRow(k);
   if(openI>=0&&$('arb'+openI)) $('arb'+openI).appendChild(panel);
 }
-function toggleAcc(k){
+function toggleAcc(k){ if(window.ekGit) ekGit('hesap',k); else toggleAcc0(k); }
+function toggleAcc0(k){
   if(k<0||k>=ACC.length) return;
-  if(openI===k){ openI=-1; save(); renderList(); return; }
+  if(openI===k) return;
   ai=k; openI=k; save(); fillAcc(); paketUygula(); cur=firstTodo(); renderList(); render();
-  var r=$('ar'+k).getBoundingClientRect(); window.scrollTo({top:r.top+window.pageYOffset-8,behavior:'smooth'});
 }
 /* ---- hesap bilgisi ---- */
 function fillAcc(){ var a=ACC[ai]; $('iName').value=a.n||''; $('iMail').value=a.e||''; $('iNote').value=a.t||''; $('iSet').value=a.s||'beyin'; $('iUrl').value=a.u||''; }
 function accEdit(){ var a=ACC[ai]; a.n=$('iName').value.trim(); a.e=$('iMail').value.trim(); a.t=$('iNote').value.trim(); a.u=$('iUrl').value.trim(); var ys=$('iSet').value, ch=(a.s!==ys); a.s=ys; save(); if(ch){ paketUygula(); cur=firstTodo(); render(); } else updRow(ai); }
-function accAdd(){ ACC.push({n:'Hesap '+(ACC.length+1),e:'',t:'',u:'',s:'beyin',d:{},c:{}}); ai=ACC.length-1; openI=ai; save(); fillAcc(); $('aEdit').open=true; paketUygula(); cur=firstTodo(); renderList(); render(); $('iMail').focus(); }
+function accAdd(){ accAdd0(); if(window.ekGit) ekGit('hesap',ai); }
+function accAdd0(){ ACC.push({n:'Hesap '+(ACC.length+1),e:'',t:'',u:'',s:'beyin',d:{},c:{}}); ai=ACC.length-1; openI=ai; save(); fillAcc(); $('aEdit').open=true; paketUygula(); cur=firstTodo(); renderList(); render(); $('iMail').focus(); }
 function accAllOk(){ if(!confirm('Bu hesaptaki bütün parçalar şu anki sürümle Apps Script\'e yapıştırıldı olarak işaretlensin mi?')) return; var a=ACC[ai],k; for(k=0;k<setOf(a).n;k++){ a.c[k]=tok(taId(a,k)); ctOf(a)[k]=nowStamp(); } save(); cur=0; render(); }
 function accReset(){ if(!confirm('Bu hesabın bütün parçaları kırmızı (kopyalanmadı) yapılsın mı?')) return; var a=ACC[ai],k; for(k=0;k<setOf(a).n;k++){ a.c[k]='-'; delete ctOf(a)[k]; } save(); cur=0; render(); }
 function accDel(){ var ayniSet=ACC.filter(function(x){ return x.s===ACC[ai].s; }).length; if(ACC.length<2||ayniSet<2){ alert('Bu kod setinin son hesabı silinemez.'); return; } if(!confirm('"'+(ACC[ai].e||ACC[ai].n||'Hesap')+'" silinsin mi?')) return; ACC.splice(ai,1); ai=0; openI=-1; save(); fillAcc(); paketUygula(); cur=firstTodo(); renderList(); render(); }
@@ -687,18 +737,21 @@ function gPut(a,id,jobs){
     var files=(c.files||[]).map(function(f){ return {name:f.name,type:f.type,source:f.source}; }), added=[];
     GBAK[id]={t:nowStamp(),id:id,data:c};
     if(!files.some(function(f){ return f.name==="appsscript"; })) throw new Error("Projede appsscript (manifest) dosyası yok; yazma durduruldu.");
-    jobs.forEach(function(j){ var ix=-1,x; for(x=0;x<files.length;x++){ if(files[x].name===j.nm){ ix=x; break; } }
-      if(ix>=0) files[ix].source=j.src;
-      else { var pos=files.length; for(x=0;x<files.length;x++){ if(order.indexOf(files[x].name)>j.k){ pos=x; break; } } files.splice(pos,0,{name:j.nm,type:"SERVER_JS",source:j.src}); added.push(j.nm); } });
+    jobs.forEach(function(j){ var ix=-1,x,ms=[],low=String(j.nm).toLowerCase(); for(x=0;x<files.length;x++){ if(String(files[x].name).toLowerCase()===low) ms.push(x); }
+      if(ms.length>1) throw new Error("Projede aynı ada benzeyen birden çok dosya var: "+ms.map(function(m){ return files[m].name; }).join(", ")+". Apps Script'te fazlalığı sil, tekrar dene. Hiçbir şey yazılmadı.");
+      ix=ms.length?ms[0]:-1;
+      if(ix>=0){ files[ix].source=j.src; j.real=files[ix].name; }
+      else { var pos=files.length; for(x=0;x<files.length;x++){ if(order.indexOf(files[x].name)>j.k){ pos=x; break; } } files.splice(pos,0,{name:j.nm,type:"SERVER_JS",source:j.src}); added.push(j.nm); j.real=j.nm; } });
     if(added.length&&!confirm(hesapAd(a)+": projede şu dosyalar yok, yeni dosya olarak eklensin mi?\n"+added.join(", "))) throw new Error("Vazgeçildi.");
     return gFetch(a,"PUT",GAPI+id+"/content",{files:files});
   }).then(function(r){
     var got={}, ts=nowStamp(); (r.files||[]).forEach(function(f){ got[f.name]=(f.source||"").length; });
-    var bad=jobs.filter(function(j){ return got[j.nm]!==j.src.length; });
+    var bad=jobs.filter(function(j){ return got[j.real||j.nm]!==j.src.length; });
     jobs.forEach(function(j){ a.c[j.k]=j.t; ctOf(a)[j.k]=ts; gO(a,"gs")[j.k]=j.t; gO(a,"gt")[j.k]=ts; }); save();
     return {bad:bad,ts:ts};
   });
 }
+function gAd(jobs){ return jobs.map(function(j){ return (j.real&&j.real!==j.nm)?(j.nm+" → projede "+j.real):j.nm; }).join(", "); }
 function gSend(list){
   var a=ACC[ai], id=gPre(a); if(!id) return;
   if(!list.length){ gMsg("Yazılacak kırmızı parça yok.","g"); return; }
@@ -707,7 +760,7 @@ function gSend(list){
   gBusy(true); gMsg("Apps Script'e yazılıyor…","o");
   gPut(a,id,jobs).then(function(r){
     if(r.bad.length) gMsg("⚠ Yazıldı: "+nm+"\nAma şu dosyaların boyutu doğrulanamadı: "+r.bad.map(function(j){ return j.nm; }).join(", ")+". Apps Script'te son satırı kontrol et. Sonra dağıt.","o");
-    else gMsg("✓ Yazıldı ve doğrulandı: "+nm+" ("+r.ts.slice(11)+"). Şimdi dağıtım gerekir.","g");
+    else gMsg("✓ Yazıldı ve doğrulandı: "+gAd(jobs)+" ("+r.ts.slice(11)+"). Şimdi dağıtım gerekir.","g");
   }).catch(function(e){ gMsg("✗ "+e.message,e.message==="Vazgeçildi."?"o":"r"); }).then(function(){ gBusy(false); refresh(); });
 }
 /* Altı hesaba sırayla yaz (her projede yedek alınır; bir hesap hata verirse diğerlerine devam eder) */
@@ -755,12 +808,12 @@ var GK_SITE="https://gicirbeyin2-merkez.github.io/gicir-kabuk/", GK_ORIGIN="http
 var GK_SEC=[
  {id:"gun",ik:"▶",c:"#3ddc84",t:"Her kullanımda: yaz ve dağıt",o:"Günlük akış. Sırayla yap. Her adımda ne göreceğin yazılı.",s:[
   {t:"Siteyi aç",d:"Chrome'da aşağıdaki adresi aç.\nSayfayı **yenileme**: yenilersen Google bağlantısı ve yüklenen parçalar silinir, baştan yapman gerekir (yaklaşık 2 dakika).",l:[["Siteyi aç",GK_SITE]]},
-  {t:"Google'a bağlan (yaklaşık 55 dakika geçerli)",d:"Hesap satırlarından **Merkez**'e dokun. Açılan bölümde **☁ Apps Script'e gönder** kartının en altında **🔑 Google bağlantısı** satırına dokun.\nClient ID kutusu daha önce yapıştırdıysan dolu gelir. Boşsa yapıştır (Rehber → Google Cloud → adım 8).\n**Google ile bağlan**'a bas, ana hesabı seç.\nGöreceğin: yeşil «✓ Ana hesap bağlandı» sonuç penceresi.",w:"«Google bu uygulamayı doğrulamadı» çıkarsa **Devam Et**'e bas («Güvenliğe geri dön»e değil). Bu normal: uygulama test modunda ve senin kendi uygulaman. İzin kutuları çıkarsa hepsini işaretle."},
-  {t:"Paket dosyasını seç",d:"Sayfanın en üstündeki **📂 Paket dosyası** kartında **Paket dosyasını seç**'e bas. Telefondan **gicir_gas_tum_parcalar_v113.html** dosyasını seç (1,4 MB'lık tam dosya).\nGöreceğin: yeşil «parça belleğe yüklendi» penceresi.\nParçalar yalnız sayfanın belleğinde durur, hiçbir yere gönderilmez.",x:"**index.html**'yi seçme. O kısa kabuk dosyasıdır, içinde parça yoktur."},
-  {t:"Parçayı Apps Script'e yaz",d:"Hesap satırını aç → numaralı dairelerden istediğin parçaya dokun (yalnız o parçaya geçer) → **☁ Bu parçayı Apps Script'e yaz** → açılan soruda **Tamam**.\nEkranda büyük bir **sonuç penceresi** açılır: **yeşil = oldu**, **kırmızı = olmadı** (nedenini ve ne yapacağını yazar).",w:"Yeni bir şeyi ilk kez deniyorsan önce kısa, önemsiz bir parçayla dene (ör. Ajans parça 6)."},
+  {t:"Google'a bağlan (yaklaşık 55 dakika geçerli)",d:"Ana menüden **🔑 Google bağlantısı**'na dokun.\nClient ID kutusu daha önce yapıştırdıysan dolu gelir. Boşsa yapıştır (Rehber → Google Cloud → adım 8).\n**Google ile bağlan**'a bas, ana hesabı seç.\nGöreceğin: yeşil «✓ Ana hesap bağlandı» sonuç penceresi.",w:"«Google bu uygulamayı doğrulamadı» çıkarsa **Devam Et**'e bas («Güvenliğe geri dön»e değil). Bu normal: uygulama test modunda ve senin kendi uygulaman. İzin kutuları çıkarsa hepsini işaretle."},
+  {t:"Paket dosyasını seç",d:"Ana menüden **📂 Paket dosyası**'na dokun, **Paket dosyasını seç**'e bas. Telefondan **gicir_gas_tum_parcalar_v113.html** dosyasını seç (1,4 MB'lık tam dosya).\nGöreceğin: yeşil «parça belleğe yüklendi» penceresi.\nParçalar yalnız sayfanın belleğinde durur, hiçbir yere gönderilmez.",x:"**index.html**'yi seçme. O kısa kabuk dosyasıdır, içinde parça yoktur."},
+  {t:"Parçayı Apps Script'e yaz",d:"Ana menü → **👤 Hesaplar** → hesaba dokun → **🧩 Parçalar** sekmesinde numaralı dairelerden parçaya dokun (yalnız o parçaya geçer) → **☁ Bu parçayı Apps Script'e yaz** → açılan soruda **Tamam**.\nEkranda büyük bir **sonuç penceresi** açılır: **yeşil = oldu**, **kırmızı = olmadı** (nedenini ve ne yapacağını yazar).",w:"Yeni bir şeyi ilk kez deniyorsan önce kısa, önemsiz bir parçayla dene (ör. Ajans parça 6)."},
   {t:"Renklere bak (parça durumu)",d:"Yaz düğmesinin altındaki satır durumu tek bakışta söyler:\n🔴 **YAZILMADI**: parça Apps Script'e henüz yazılmadı\n🟠 **YAZILDI — dağıtım gerekir**: yazıldı ama canlı sistem hâlâ eski sürümü çalıştırıyor\n🟢 **YAZILDI ve DAĞITILDI**: canlıda\nSon deneme hata verdiyse ayrıca kırmızı «✗ Son deneme başarısız» satırı çıkar."},
-  {t:"Dağıt",d:"**🚀 Mevcut dağıtımı güncelle** → bilgi penceresini oku (hangi dağıtım, hangi sürüm) → **Tamam**. Adres değişmez.\nBirden çok hesabı birden dağıtmak için **🚀 Tümünde dağıt**.",x:"**＋ Yeni dağıtım**'a basma. Web uygulaması adresi (/exec) değişir, Merkez'deki ve telefondaki adresleri yeniden yazman gerekir."},
-  {t:"Bitti mi kontrol et",d:"Dağıtım satırı yeşil olmalı: «✓ Dağıtıldı · saat · sürüm N». Hesap satırında turuncu «⏳ dağıtım bekliyor» yazısı kalmamalı."}
+  {t:"Dağıt",d:"Hesabın **☁ Dağıt** sekmesinde **🚀 Mevcut dağıtımı güncelle** → bilgi penceresini oku (hangi dağıtım, hangi sürüm) → **Tamam**. Adres değişmez.\nBirden çok hesabı birden dağıtmak için Ana menü → **⚡ Toplu işlemler** → **🚀 Tümünde dağıt**.",x:"**＋ Yeni dağıtım**'a basma. Web uygulaması adresi (/exec) değişir, Merkez'deki ve telefondaki adresleri yeniden yazman gerekir."},
+  {t:"Bitti mi kontrol et",d:"Hesabın **☁ Dağıt** sekmesinde dağıtım satırı yeşil olmalı: «✓ Dağıtıldı · saat · sürüm N». Ana menüde Hesaplar satırında «dağıtım bekliyor» yazısı kalmamalı."}
  ]},
  {id:"git",ik:"🐙",c:"#b18cff",t:"GitHub (bir kerelik)",o:"Kabuk sayfasını internete koyar. Yalnız index.html yüklenir; GAS kodu yoktur.",s:[
   {t:"GitHub'a giriş yap",d:"Hesabın hazır: **gicirbeyin2-merkez**. Giriş yapılı olduğundan emin ol.",l:[["GitHub'ı aç","https://github.com"]]},
@@ -779,7 +832,7 @@ var GK_SEC=[
   {t:"İzinleri (kapsam) ekle",d:"**Kapsam ekle veya kaldır** → en alttaki **Kapsamları manuel olarak ekleyin** kutusuna iki adresi alt alta yapıştır (tablodaki kutuları işaretleme) → **Tabloya ekle** → **Güncelleme** → sayfa altında **Kaydetmek**.\nGöreceğin: «Hassas kapsamlarınız» altında .deployments ve .projects.",k:[["İzin 1","https://www.googleapis.com/auth/script.projects"],["İzin 2","https://www.googleapis.com/auth/script.deployments"]],l:[["Veri erişimi","https://console.cloud.google.com/auth/scopes"]]},
   {t:"OAuth istemcisi oluştur",d:"Uygulama türü: **Web uygulaması**. Adı yaz. **URI ekle** → aşağıdaki kaynağı yapıştır. Yönlendirme URI'lerini boş bırak. **Yaratmak**.",k:[["İstemci adı","Gicir Kabuk"],["Yetkilendirilmiş JavaScript kaynağı",GK_ORIGIN]],l:[["İstemci oluştur","https://console.cloud.google.com/auth/clients/create"]],w:"Kaynakta sonda **/** olmasın ve **gicir-kabuk** yazmasın. Ayarın etkinleşmesi 5 dakika ile birkaç saat arası sürebilir."},
   {t:"Client ID'yi kopyala",d:"Açılan pencerede **Müşteri Kimliği** satırının yanındaki kopyala simgesine bas, sonra **TAMAM**. Kimlik **…apps.googleusercontent.com** ile biter.\nKaybedersen İstemciler sayfasında **Gicir Kabuk**'a dokununca yine görürsün.",l:[["İstemciler","https://console.cloud.google.com/auth/clients"]],x:"**Müşteri sırrı (Client secret)** bize gerekmez. Ekran görüntüsüne alma, kimseye gösterme."},
-  {t:"Kabukta bağlan",d:"«Her kullanımda» bölümü, adım 2. **🔑 Google bağlantısı**'na Client ID'yi yapıştır (sayfa hatırlar) → **Google ile bağlan**."}
+  {t:"Kabukta bağlan",d:"«Her kullanımda» bölümü, adım 2. Ana menü → **🔑 Google bağlantısı** → Client ID'yi yapıştır (sayfa hatırlar) → **Google ile bağlan**."}
  ]},
  {id:"drive",ik:"📁",c:"#ffb300",t:"Drive paylaşımı (5 hesap, hesap başına bir kerelik)",o:"Ana hesabın (Merkez) diğer 5 projeyi düzenleyebilmesi için. Merkez kendi hesabı: onda gerekmez. Yapılmazsa yazarken HTTP 403 çıkar.",s:[
   {m:"i",t:"Nasıl paylaşılır (5 hesapta aynı)",d:"1) Paylaşılacak **hesaba geç** (Chrome hesap simgesi ya da Drive uygulaması).\n2) Drive'da Apps Script projesinin adını ara (simgesi «script»).\n3) Dosyanın **⋮** menüsü → **Paylaş / Erişimi yönetin**.\n4) Sağ üstte **kişi + simgesi** → ana hesabın e-postasını yaz → yetkiyi **Düzenleyen (Editor)** yap → **Gönder**.\n5) **Genel erişim → Değiştir → Kısıtlanmış** seç.\nGöreceğin: listede ana hesap «Düzenleyen», genel erişim «Kısıtlanmış».",l:[["Google Drive","https://drive.google.com"],["Apps Script projeleri","https://script.google.com/home"]],x:"Genel erişimde **Düzenleyen**'i seçme. Bağlantıyı bulan herkes kodunu düzenleyebilir. Genel erişim **Kısıtlanmış** olmalı."},
@@ -792,7 +845,7 @@ var GK_SEC=[
  ]},
  {id:"dagit",ik:"🚀",c:"#ffb35c",t:"Dağıtım (Apps Script tarafı)",o:"Yazmak ile dağıtmak ayrı işlemlerdir.",s:[
   {m:"i",t:"Yazmak ≠ dağıtmak",d:"**Yaz**: Apps Script'teki dosyanın içini değiştirir. Canlı sistem (web uygulaması) hâlâ eski sürümü çalıştırır.\n**Dağıt**: yeni sürüm oluşturur ve mevcut dağıtımı ona bağlar. Canlıya ancak o zaman geçer."},
-  {t:"Mevcut dağıtımı güncelle (her zamanki yol)",d:"Hesabı aç → **🚀 Mevcut dağıtımı güncelle**. Pencerede dağıtımın kimliğinin son 8 hanesi, sürüm numarası ve açıklaması yazar. Doğruysa **Tamam**. Adres değişmez."},
+  {t:"Mevcut dağıtımı güncelle (her zamanki yol)",d:"Hesabın **☁ Dağıt** sekmesinde **🚀 Mevcut dağıtımı güncelle**'ye bas. Pencerede dağıtımın kimliğinin son 8 hanesi, sürüm numarası ve açıklaması yazar. Doğruysa **Tamam**. Adres değişmez."},
   {t:"Birden çok dağıtım varsa",d:"Numara yazmanı ister. En son güncellenen 1 numaradır. Hangisinin canlı olduğunu bilmiyorsan aşağıdaki bağlantıdan Apps Script'te kontrol et.",l:[["Apps Script projeleri","https://script.google.com/home"]]},
   {t:"Apps Script'te kontrol et",d:"Projeyi aç → **Dağıt → Dağıtımları yönet**. Sürüm numarası arttı mı, açıklamada «Gıcır tarih saat» yazıyor mu bak.",l:[["Apps Script projeleri","https://script.google.com/home"]]},
   {t:"Bozulursa geri al",d:"Projeyi aç → **Dağıt → Dağıtımları yönet** → dağıtımın kalem simgesi → **Sürüm** listesinden bir önceki sürümü seç → **Dağıt**.\nHer yazmadan önce sayfa yedek alır: Bağlantı bölümündeki **⬇ Son yedeği indir (.json)** düğmesiyle indirirsin."},
@@ -802,8 +855,8 @@ var GK_SEC=[
   {m:"!",t:"HTTP 403: The caller does not have permission",d:"Ana hesabın o projeyi düzenleme yetkisi yok. Projeyi Drive'dan ana hesapla **Düzenleyen** olarak paylaş.",l:[["Google Drive","https://drive.google.com"]]},
   {m:"!",t:"403: Apps Script API has not been used / disabled",d:"Cloud projesinde API kapalı. **Olanak vermek**'e bas, 1–2 dakika bekle, tekrar dene.",l:[["Apps Script API sayfası","https://console.cloud.google.com/apis/library/script.googleapis.com"]]},
   {m:"!",t:"403: User has not enabled the Apps Script API",d:"Ana hesapta **Google Apps Script API** düğmesi kapalı. Aç.",l:[["Apps Script ayarları","https://script.google.com/home/usersettings"]]},
-  {m:"!",t:"HTTP 404",d:"Proje bulunamadı: proje kimliği yanlış ya da projeye erişim yok. Hesap satırında **Git** adresi kutusunda Apps Script adresi ya da Komut Dosyası Kimliği doğru mu bak. Paylaşım yapıldı mı kontrol et."},
-  {m:"!",t:"Google bağlantısı yok ya da süresi doldu / HTTP 401",d:"Bağlantı yaklaşık 55 dakika geçerli. **🔑 Google bağlantısı** → **Google ile bağlan**. Paket dosyası belleğe yüklüyse yeniden seçmen gerekmez."},
+  {m:"!",t:"HTTP 404",d:"Proje bulunamadı: proje kimliği yanlış ya da projeye erişim yok. Hesabın **⚙ Ayar** sekmesinde **Git** adresi kutusunda Apps Script adresi ya da Komut Dosyası Kimliği doğru mu bak. Paylaşım yapıldı mı kontrol et."},
+  {m:"!",t:"Google bağlantısı yok ya da süresi doldu / HTTP 401",d:"Bağlantı yaklaşık 55 dakika geçerli. Ana menü → **🔑 Google bağlantısı** → **Google ile bağlan**. Paket dosyası belleğe yüklüyse yeniden seçmen gerekmez."},
   {m:"!",t:"Parça metni boş / GAS parçaları yüklü değil",d:"Sayfa yenilenmiş. **📂 Paket dosyasını seç** ile tam dosyayı tekrar seç."},
   {m:"!",t:"origin_mismatch / redirect_uri_mismatch",d:"OAuth istemcisindeki JavaScript kaynağı yanlış ya da henüz etkinleşmedi. Tam şu olmalı: https://gicirbeyin2-merkez.github.io (sonda / yok, gicir-kabuk yok). Kaydettikten sonra 5 dakika ile birkaç saat bekle.",l:[["İstemciler","https://console.cloud.google.com/auth/clients"]]},
   {m:"!",t:"access_denied / «uygulama engellendi»",d:"Giriş yaptığın hesap test kullanıcısı değil. Kitle sayfasında ana hesabın ekli olduğunu kontrol et. Yayın durumu «Test» kalmalı.",l:[["Kitle (Audience)","https://console.cloud.google.com/auth/audience"]]},
@@ -851,14 +904,14 @@ function gHata(m){ var x=String(m||"");
   if(/HTTP 404/.test(x)) return {t:"Proje bulunamadı",c:"Proje kimliği yanlış ya da bu projeye erişimin yok. Hesap satırındaki **Git** adresini kontrol et. Paylaşımın yapıldığından emin ol.",s:"sorun"};
   if(/HTTP 401|bağlantısı yok ya da süresi|Google bağlantısı kur|Önce ana hesapla Google/i.test(x)) return {t:"Google bağlantısı yok ya da süresi doldu",c:"**🔑 Google bağlantısı** → **Google ile bağlan**. Bağlantı yaklaşık 55 dakika geçerlidir.",s:"gun"};
   if(/HTTP 429/.test(x)) return {t:"Çok sık istek gönderildi",c:"Bir dakika bekle, tekrar dene.",s:"sorun"};
-  if(/Parça metni boş|parçaları yüklü değil|paket dosyasını seç/i.test(x)) return {t:"GAS parçaları belleğe yüklü değil",c:"Sayfanın en üstünde **📂 Paket dosyasını seç** ile tam dosyayı seç. Sayfayı yenilersen parçalar silinir.",s:"gun"};
+  if(/Parça metni boş|parçaları yüklü değil|paket dosyasını seç/i.test(x)) return {t:"GAS parçaları belleğe yüklü değil",c:"Ana menü → **📂 Paket dosyası** → **Paket dosyasını seç** ile tam dosyayı seç. Sayfayı yenilersen parçalar silinir.",s:"gun"};
   if(/proje kimliği/i.test(x)) return {t:"Bu hesabın proje kimliği yok",c:"Hesap satırında **Git** adresi kutusuna Apps Script adresini ya da Komut Dosyası Kimliğini yaz. Paket dosyasını seçince kimlikler kendiliğinden dolar.",s:"gun"};
   if(/ulaşılamadı/.test(x)) return {t:"Google'a ulaşılamadı",c:"İnternet bağlantını kontrol et, tekrar dene.",s:"sorun"};
   if(/giriş betiği|Google girişi/i.test(x)) return {t:"Google giriş penceresi açılamadı",c:"Açılır pencere engelli olabilir. Chrome adres çubuğundan izin ver, tekrar dene.",s:"sorun"};
   if(/HTTP 400/.test(x)) return {t:"Google isteği kabul etmedi (400)",c:"Hiçbir şey yazılmamıştır. Ekran görüntüsünü Claude'a göster.",s:"sorun"};
   if(/appsscript/i.test(x)) return {t:"Projede appsscript (manifest) dosyası yok",c:"Yazma güvenlik için durduruldu. Proje ayarlarında «appsscript.json» dosyasını göster ve tekrar dene.",s:"sorun"};
   return null; }
-function gBar(t,c){ var b=$("gBar"); if(!b) return; clearTimeout(GBT); if(!t){ b.style.display="none"; return; } b.className="b"+(c||"o"); b.textContent=t; b.style.display="block"; if(!/…$/.test(t)) GBT=setTimeout(function(){ b.style.display="none"; },5000); }
+function gBar(t,c){ try{ if(window.ekUpd) ekUpd(); }catch(e){} var b=$("gBar"); if(!b) return; clearTimeout(GBT); if(!t){ b.style.display="none"; return; } b.className="b"+(c||"o"); b.textContent=t; b.style.display="block"; if(!/…$/.test(t)) GBT=setTimeout(function(){ b.style.display="none"; },5000); }
 function gOvKapat(){ var ov=$("gOv"); if(ov) ov.className=""; }
 function gSonuc(t,c){ var ov=$("gOv"), bx=$("gOvB"); if(!ov||!bx) return;
   var col={g:"#3ddc84",r:"#e8605c",o:"#ffb35c"}[c]||"#ffb35c", ic={g:"✓",r:"✗",o:"⚠"}[c]||"⚠", tit={g:"Tamam, oldu",r:"Olmadı",o:"Dikkat"}[c]||"Dikkat";
@@ -959,5 +1012,86 @@ render();
     if(e.target===sonKart && Date.now()-sonDok<800){ sonKart=null; fist(e.target.open); }
   },true);
 })();
+</script>
+<script>
+/* ===== EKRAN YÖNLENDİRİCİ (19.12.2026): robot uygulamasındaki gibi liste menü, geri oku, yol yazısı ===== */
+var EKR={ana:"Ana menü",paket:"Paket dosyası",google:"Google bağlantısı",hesaplar:"Hesaplar",hesap:"Hesap",toplu:"Toplu işlemler",rehber:"Rehber",uyum:"Uyum",devir:"Devir notu"};
+var EKPAR={paket:"ana",google:"ana",hesaplar:"ana",hesap:"hesaplar",toplu:"ana",rehber:"ana",uyum:"ana",devir:"ana"};
+var EKNOW="ana", EKARG=null, EKTAB="parca", EKDEV=null;
+function ekTag(el,e){ if(!el) return; el.classList.add("ekr"); el.setAttribute("data-e",e); }
+function ekInit(){
+  var st=document.createElement("style"), css="", n;
+  Object.keys(EKR).forEach(function(k){ css+='body[data-ek="'+k+'"] .ekr:not([data-e~="'+k+'"]){display:none!important}\n'; });
+  ["parca","gonder","notlar","ayar"].forEach(function(t){ css+='#accPanel[data-tab="'+t+'"]>:not([data-sek~="'+t+'"]):not(.ekk){display:none!important}\n'; });
+  st.textContent=css; document.head.appendChild(st);
+  var h1=document.querySelector("h1.top"); ekTag(h1,""); if(h1) ekTag(h1.nextElementSibling,"ana");
+  ekTag($("siteKart"),""); ekTag($("uyumKart"),"uyum"); ekTag($("pkgKart"),"paket"); ekTag($("gkKart"),"rehber");
+  ekTag($("accList"),"hesaplar hesap"); ekTag($("depoUyari"),"ana hesaplar");
+  Array.prototype.forEach.call(document.body.children,function(c){
+    var t=(c.innerText||c.textContent||"").trim();
+    if(c.classList.contains("s")&&/^Google hesapları/.test(t)) ekTag(c,"hesaplar");
+    if(c.tagName==="BUTTON"&&/hesap ekle/.test(t)) ekTag(c,"hesaplar");
+    if(c.tagName==="DETAILS"&&/Devir notu/.test(t)){ ekTag(c,"devir"); EKDEV=c; } });
+  var g=$("gSet"), box=$("ekGoogle"); if(g&&box){ box.appendChild(g); g.open=true; }
+  var pn=document.querySelector('#hold'); 
+  window.addEventListener("popstate",function(ev){ var s=ev.state||{}; ekShow(s.e||"ana",s.a); });
+  try{ history.replaceState({e:"ana"},"","#ana"); }catch(e){}
+  ekShow("ana"); }
+function ekGit(n,arg){ try{ history.pushState({e:n,a:(arg===undefined?null:arg)},"","#"+n+((arg!==undefined&&arg!==null)?"/"+arg:"")); }catch(e){} ekShow(n,arg); }
+function ekGeri(){ var p=EKPAR[EKNOW]; ekGit(p||"ana"); }
+function ekShow(n,arg){
+  if(!EKR[n]) n="ana";
+  if(n==="hesap"){ var k=Number(arg); if(isNaN(k)||k<0||k>=ACC.length) n="hesaplar"; else { if(openI!==k) toggleAcc0(k); else { ai=k; } EKTAB=(EKARG===k&&EKNOW==="hesap")?EKTAB:"parca"; } }
+  if(n==="hesaplar"&&openI>=0){ openI=-1; save(); renderList(); }
+  EKNOW=n; EKARG=(arg===undefined?null:arg);
+  document.body.setAttribute("data-ek",n);
+  if(n==="google"){ var g=$("gSet"); if(g) g.open=true; }
+  if(n==="rehber"){ var r=$("gkKart"); if(r) r.open=true; }
+  if(n==="uyum"){ var u=$("uyumKart"); if(u) u.open=true; }
+  if(n==="devir"&&EKDEV) EKDEV.open=true;
+  ekUpd(); window.scrollTo(0,0); }
+function ekTotal(){ var c=0; Array.prototype.forEach.call(document.querySelectorAll("textarea[id]"),function(t){ if(/^[a-z]\d+$/.test(t.id)) c++; }); return c; }
+function ekRows(){ var k,a; for(k=0;k<ACC.length;k++){ a=ACC[k]; var el=$("ar"+k); if(el) el.style.setProperty("--rc",ekRenk(a)); } }
+function ekMenu(){ var box=$("ekMenu"); if(!box) return;
+  var ps=!pkgEmpty(), gt=!!gTok(ACC[0]), red=0, pend=0, tot=ekTotal(); ACC.forEach(function(a){ if(staleList(a).length) red++; if(gPendList(a).length) pend++; });
+  var gk=$("gkChip"), uy=$("uyumKart"), site=$("siteKart"), sa=site&&site.querySelector("a");
+  var rows=[
+   ["📂","Paket dosyası",ps?("✓ "+tot+" parça belleğe yüklü"):"● Yüklü değil. Telefondaki tam dosyayı seç","paket",ps?"g":"r"],
+   ["🔑","Google bağlantısı",gt?"✓ Bağlı, Apps Script'e yazabilirsin":"● Bağlı değil","google",gt?"g":"r"],
+   ["👤","Hesaplar ("+ACC.length+")",red?(red+" hesapta kırmızı parça"+(pend?" · "+pend+" hesapta dağıtım bekliyor":"")):(pend?(pend+" hesapta dağıtım bekliyor"):"✓ Hepsi güncel"),"hesaplar",red?"r":(pend?"o":"g")],
+   ["⚡","Toplu işlemler","Tüm hesaplara yaz · Tümünde dağıt","toplu","n"],
+   ["📘","Rehber",gk?gk.textContent:"Adım adım anlatım","rehber","n"],
+   ["ℹ️","Uyum",uy?uy.querySelector("summary").textContent.replace(/^Uyum:\s*/,""):"","uyum","n"]];
+  if(EKDEV) rows.push(["📜","Devir notu","Sonraki sohbet için not","devir","n"]);
+  var h=""; rows.forEach(function(r){ h+='<div class="ekm" onclick="ekGit(\''+r[3]+'\')"><span class="ei">'+r[0]+'</span><div class="et"><b>'+esc(r[1])+'</b><div class="ev '+r[4]+'">'+esc(r[2])+'</div></div><span class="ek">›</span></div>'; });
+  if(sa) h+='<a class="ekm" href="'+esc(sa.href)+'" target="_blank" rel="noopener"><span class="ei">🌐</span><div class="et"><b>Gönderme sayfasını aç</b><div class="ev n">GitHub adresindeki kabuk · yeni sekmede açılır</div></div><span class="ek">↗</span></a>';
+  box.innerHTML=h; }
+function ekHdr(){ var p=$("accPanel"), a=ACC[ai]; if(!p||!a) return;
+  var c=ekRenk(a); document.body.style.setProperty("--hc",c);
+  var ht=$("ekHT"), tb=$("ekTabs");
+  if(!ht){ ht=document.createElement("div"); ht.id="ekHT"; ht.className="ekk"; p.insertBefore(ht,p.firstChild); }
+  if(!tb){ tb=document.createElement("div"); tb.id="ekTabs"; tb.className="ekk"; tb.innerHTML='<button data-t="parca" onclick="ekTab(\'parca\')">🧩 Parçalar</button><button data-t="gonder" onclick="ekTab(\'gonder\')">☁ Dağıt</button><button data-t="notlar" onclick="ekTab(\'notlar\')">📋 Notlar</button><button data-t="ayar" onclick="ekTab(\'ayar\')">⚙ Ayar</button>'; p.insertBefore(tb,ht.nextSibling); }
+  ht.innerHTML='<span class="ekem">'+ekEmoji(a)+'</span><div><b>'+esc(accLabel(a))+'</b><small>'+esc(a.n||"")+' · '+esc(a.e||"Gmail yazılmadı")+'</small></div>';
+  var map={baslik:"parca",wiz:"parca",listCard:"parca",aInfo:"parca",bulutKart:"gonder",aEdit:"ayar"};
+  Array.prototype.forEach.call(p.children,function(ch){ if(ch.classList.contains("ekk")) return; var t=map[ch.id]||(ch.tagName==="DETAILS"?"notlar":"parca"); ch.setAttribute("data-sek",t); });
+  p.setAttribute("data-tab",EKTAB);
+  Array.prototype.forEach.call(tb.children,function(b){ b.className=(b.getAttribute("data-t")===EKTAB)?"on":""; }); }
+function ekTab(t){ EKTAB=t; ekHdr(); window.scrollTo(0,0); }
+function ekUpd(){
+  var n=EKNOW, cr=$("ekCr"), bk=$("ekBack"); if(!cr) return;
+  var parts=[["🏠","ana"]];
+  if(n==="hesap"){ parts.push(["Hesaplar","hesaplar"]); parts.push([ekEmoji(ACC[ai])+" "+accLabel(ACC[ai]),null]); }
+  else if(n!=="ana") parts.push([EKR[n],null]);
+  if(n==="ana") parts=[["Gıcır GAS parçaları",null]];
+  cr.innerHTML=parts.map(function(p){ return p[1]?'<a onclick="ekGit(\''+p[1]+'\')">'+esc(p[0])+'</a>':'<b>'+esc(p[0])+'</b>'; }).join(' <i>›</i> ');
+  if(bk) bk.style.display=(n==="ana")?"none":"block";
+  var dp=$("ekDP"), dg=$("ekDG"), ok=!pkgEmpty(), gt=!!gTok(ACC[0]);
+  if(dp) dp.className=ok?"g":"r"; if(dg) dg.className=gt?"g":"r";
+  var gc=$("ekGChip"); if(gc){ gc.className="chip "+(gt?"g":"r"); gc.textContent=gt?"✓ Bağlı. Google ile Apps Script'e yazabilirsin (yaklaşık 55 dk geçerli).":"● Bağlı değil. Client ID'yi yapıştır, Google ile bağlan."; }
+  ekRows();
+  if(n==="ana") ekMenu();
+  if(n==="hesap") ekHdr(); }
+document.addEventListener("DOMContentLoaded",function(){});
+ekInit();
 </script>
 </body></html>
